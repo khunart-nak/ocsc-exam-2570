@@ -5,6 +5,8 @@
   "main": "worker/src/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  // ไม่ลบตัวแปรที่ตั้งไว้ในหน้า Cloudflare ตอนติดตั้งรุ่นใหม่
+  "keep_vars": true,
   "observability": { "enabled": true },
   "vars": {
     // เว็บที่อนุญาตให้ถามได้ คั่นด้วย ,

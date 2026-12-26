@@ -5,6 +5,7 @@
 1. **ขอคีย์ Gemini** เปิด https://aistudio.google.com/apikey ล็อกอิน Google กด **Create API key** แล้วคัดลอกคีย์ ไม่ต้องผูกบัตร
 2. **ติดตั้งตัวกลาง** ใน Cloudflare เปิด Workers & Pages → Create → เชื่อม repo นี้ ไม่ต้องแก้ค่าใด ตัวตั้งค่าอยู่ที่ `wrangler.jsonc` หน้าแรกของ repo
 3. **ใส่คีย์** เปิด Worker → Settings → Variables and Secrets → Add เลือกชนิด **Secret** ชื่อ `GEMINI_KEY` วางคีย์แล้วกด Deploy
+   ถ้าเลือกเป็น Text คีย์จะมองเห็นได้ในหน้า Cloudflare จึงควรเป็น Secret เสมอ และอย่าใส่ในหัวข้อ Builds
 4. **ตรวจ** เปิดที่อยู่ที่ลงท้ายด้วย `.workers.dev` ต้องเห็น ✓ สองบรรทัด
 5. **ใส่ที่อยู่ในเว็บ** แก้บรรทัด `const AI=` ใน `docs/index.html` ให้เป็นที่อยู่นั้น
 
