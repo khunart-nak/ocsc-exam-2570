@@ -3,13 +3,10 @@
 ทำครั้งเดียว คนใช้เว็บไม่ต้องสมัครอะไร
 
 1. **ขอคีย์ Gemini** เปิด https://aistudio.google.com/apikey ล็อกอิน Google กด **Create API key** แล้วคัดลอกคีย์ ไม่ต้องผูกบัตร
-2. **ติดตั้งตัวกลาง** กดปุ่มนี้ แล้วสมัครหรือล็อกอิน Cloudflare และเชื่อมบัญชี GitHub
-
-   [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/khunart-nak/ocsc-exam-2570/tree/main/worker)
-
-   วางคีย์ในช่อง **GEMINI_KEY** ช่องอื่นไม่ต้องแก้ แล้วกด **Create and deploy**
-3. **ตรวจ** เปิดที่อยู่ที่ได้ ซึ่งลงท้ายด้วย `.workers.dev` ต้องเห็น ✓ สองบรรทัด
-4. **ใส่ที่อยู่ในเว็บ** แก้บรรทัด `const AI=` ใน `docs/index.html` ให้เป็นที่อยู่นั้น
+2. **ติดตั้งตัวกลาง** ใน Cloudflare เปิด Workers & Pages → Create → เชื่อม repo นี้ ไม่ต้องแก้ค่าใด ตัวตั้งค่าอยู่ที่ `wrangler.jsonc` หน้าแรกของ repo
+3. **ใส่คีย์** เปิด Worker → Settings → Variables and Secrets → Add เลือกชนิด **Secret** ชื่อ `GEMINI_KEY` วางคีย์แล้วกด Deploy
+4. **ตรวจ** เปิดที่อยู่ที่ลงท้ายด้วย `.workers.dev` ต้องเห็น ✓ สองบรรทัด
+5. **ใส่ที่อยู่ในเว็บ** แก้บรรทัด `const AI=` ใน `docs/index.html` ให้เป็นที่อยู่นั้น
 
 ห้ามใส่คีย์ในไฟล์ใด ๆ ของ repo นี้ เพราะเป็นสาธารณะ
 

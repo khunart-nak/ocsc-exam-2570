@@ -1,0 +1,17 @@
+// ตั้งค่าตัวกลางช่องถาม Gemini (โค้ดอยู่ที่ worker/src/index.js) Cloudflare อ่านไฟล์นี้ทุกครั้งที่ push
+// คีย์ GEMINI_KEY ไม่อยู่ในนี้ ต้องใส่เป็น Secret ใน Cloudflare เท่านั้น
+{
+  "name": "ocsc-exam-2570",
+  "main": "worker/src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "vars": {
+    // เว็บที่อนุญาตให้ถามได้ คั่นด้วย ,
+    "ORIGINS": "https://khunart-nak.github.io",
+    // ลองตามลำดับ ถ้าโควตาตัวแรกหมดจะใช้ตัวถัดไป
+    "MODELS": "gemini-flash-latest,gemini-flash-lite-latest"
+  },
+  // ไม่ใส่ id เพื่อให้ wrangler สร้างที่เก็บให้เองตอนติดตั้ง
+  "kv_namespaces": [{ "binding": "LIMIT" }]
+}
