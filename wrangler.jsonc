@@ -14,7 +14,7 @@
     // ลองตามลำดับ ถ้าโควตาตัวแรกหมดจะใช้ตัวถัดไป
     "MODELS": "gemini-flash-latest,gemini-flash-lite-latest",
     // Client ID สำหรับปุ่มล็อกอิน Google ไม่ใช่ความลับ ต้องตรงกับ GID ใน docs/index.html
-    "GOOGLE_CLIENT_ID": ""
+    "GOOGLE_CLIENT_ID": "91278727242-979nu38fmltoipkmfvqsdmm5sl912217.apps.googleusercontent.com"
   },
   // ไม่ใส่ id เพื่อให้ wrangler สร้างที่เก็บให้เองตอนติดตั้ง
   "kv_namespaces": [{ "binding": "LIMIT" }],
