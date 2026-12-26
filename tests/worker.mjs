@@ -10,6 +10,7 @@ await post({question:'q1',context:'c'});T('repeat served from memory',calls.leng
 T('other origin refused',(await post({question:'x'},'https://evil.example')).status===403);T('bad json',(await post('{')).status===400);T('too long',(await post('"'+'a'.repeat(31000)+'"')).status===413);
 plan=m=>m.includes('lite')?[200,'สำรอง']:[429];[s,b]=await j(await post({question:'q2'}));T('falls back to smaller model',b.text==='สำรอง');
 const f0=fetch;globalThis.fetch=async(u,o)=>String(u).includes('lite')?f0(u,o):Promise.reject(new DOMException('slow','TimeoutError'));plan=()=>[200,'ทัน'];T('slow first model skipped',(await j(await post({question:'slow'})))[1].text==='ทัน');globalThis.fetch=f0;
+plan=()=>[200,'ได้ครับ ครับ'];T('no doubled ครับ',(await j(await post({question:'dup'})))[1].text==='ได้ครับ');
 plan=()=>[429];T('quota',(await j(await post({question:'q3'})))[1].error==='quota');plan=()=>[403];T('bad key = setup',(await j(await post({question:'q4'})))[1].error==='setup');plan=()=>[200,'ok'];
 for(let i=0;i<30;i++)await post({question:'n'+i},O,'2.2.2.2');T('per-network limit',(await j(await post({question:'zz'},O,'2.2.2.2')))[1].error==='limit');T('others still ok',(await post({question:'zz'},O,'3.3.3.3')).status===200);
 T('no raw ip stored',![...env.LIMIT.M.keys()].some(k=>k.includes('2.2.2')));
