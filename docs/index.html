@@ -337,7 +337,7 @@ V.guide=()=>{const t=new Date();t.setHours(0,0,0,0);return`<section><div class="
 V.login=()=>`<section><div class="w askbox"><h1 tabindex="-1">เข้าสู่ระบบก่อนทำข้อสอบ</h1><p>ใช้บัญชี Google ของคุณ ระบบจะจำข้อที่ทำค้างและคะแนนแยกของแต่ละคน เปิดจากเครื่องไหนก็ทำต่อได้</p>${why?`<p class="tag no">${why}</p>`:''}
   ${inApp?`<div class="ctx">Google ไม่ให้ล็อกอินจากหน้าต่างใน LINE หรือ Facebook ${inLine?'กดปุ่มนี้เพื่อเปิดในเบราว์เซอร์ก่อน':'กดปุ่ม ⋯ มุมบน แล้วเลือกเปิดในเบราว์เซอร์ก่อน'}</div>${inLine?`<div><a class="btn pri" style="display:inline-block;text-decoration:none" href="${esc(location.pathname)}?openExternalBrowser=1">เปิดในเบราว์เซอร์</a></div>`:''}`:''}
   <div id="gbtn" style="min-height:44px"></div><p id="gerr" role="status" class="tag"></p>
-  <p class="mute">เว็บนี้ไม่เห็นรหัสผ่าน และไม่เก็บอีเมลหรือชื่อไว้บนเซิร์ฟเวอร์ เก็บเฉพาะผลการทำข้อสอบกับคำถามที่คุณเคยถาม ลบได้เองในหน้าสถิติ</p>
+  <p class="mute">เว็บนี้ไม่เห็นรหัสผ่าน และไม่เก็บอีเมลหรือชื่อไว้บนเซิร์ฟเวอร์ เก็บเฉพาะผลการทำข้อสอบกับคำถามที่คุณเคยถาม ลบได้เองในหน้าสถิติ <a href="privacy.html">นโยบายความเป็นส่วนตัว</a></p>
   <div class="row"><button data-go="focus">อ่านสรุปก่อน</button><button data-go="guide">ดูแนวทางสอบ</button></div></div></section>`;
 V.none=()=>`<section><div class="w"><h1 tabindex="-1">ไม่มีข้อสอบที่ค้างอยู่</h1><p>ชุดนี้ส่งไปแล้วหรือยังไม่ได้เริ่ม เลือกชุดจากหน้าแรกได้เลย</p><div><button class="pri" data-go="home">เลือกชุดข้อสอบ</button></div></div></section>`;
 
