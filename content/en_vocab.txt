@@ -1,0 +1,50 @@
+Choose the closest meaning: The law became <u>mandatory</u> for all drivers.|compulsory|optional|temporary|popular|mandatory = compulsory (บังคับ)
+Choose the closest meaning: Officials must remain <u>impartial</u> during the hearing.|neutral|strict|silent|friendly|impartial = neutral (เป็นกลาง ไม่ลำเอียง)
+Choose the closest meaning: The river water is <u>contaminated</u>.|polluted|frozen|shallow|treated|contaminated = polluted (ปนเปื้อน)
+Choose the closest meaning: The agency plans to <u>expand</u> its online services.|extend|reduce|cancel|repair|expand = extend (ขยาย)
+Choose the closest meaning: Her explanation was <u>concise</u>.|brief|confusing|angry|lengthy|concise = brief (กระชับ)
+Choose the closest meaning: The company decided to <u>terminate</u> the contract.|end|sign|renew|copy|terminate = end (ยุติ)
+Choose the closest meaning: Volunteers <u>distributed</u> food to flood victims.|gave out|collected|cooked|sold|distribute = give out (แจกจ่าย)
+Choose the closest meaning: The new policy had a <u>significant</u> effect on prices.|considerable|tiny|hidden|sudden|significant = considerable (มีนัยสำคัญ อย่างมาก)
+Choose the closest meaning: We must <u>comply with</u> safety regulations.|obey|ignore|write|discuss|comply with = obey (ปฏิบัติตาม)
+Choose the closest meaning: The minister <u>emphasized</u> the need for education reform.|stressed|denied|forgot|doubted|emphasize = stress (เน้นย้ำ)
+Choose the closest meaning: The old bridge was <u>demolished</u> last year.|torn down|painted|rebuilt|opened|demolish = tear down (รื้อถอน)
+Choose the closest meaning: The evidence is not <u>sufficient</u>.|enough|clear|true|fair|sufficient = enough (เพียงพอ)
+Choose the closest meaning: He is <u>reluctant</u> to change his plan.|unwilling|eager|able|ready|reluctant = unwilling (ลังเล ไม่เต็มใจ)
+Choose the closest meaning: The storm caused <u>severe</u> damage.|very serious|minor|natural|unusual|severe = very serious (รุนแรง)
+Choose the closest meaning: The two reports are <u>identical</u>.|exactly the same|very long|unrelated|incorrect|identical = exactly the same (เหมือนกันทุกประการ)
+Choose the opposite meaning: Prices have <u>increased</u> this year.|decreased|improved|continued|grown|increase (เพิ่ม) ตรงข้ามกับ decrease (ลด)
+Choose the opposite meaning: The instructions were <u>complicated</u>.|simple|detailed|written|difficult|complicated (ซับซ้อน) ตรงข้ามกับ simple
+Choose the opposite meaning: The road is only a <u>temporary</u> solution.|permanent|short|useful|early|temporary (ชั่วคราว) ตรงข้ามกับ permanent (ถาวร)
+Choose the opposite meaning: The plan was <u>approved</u> by the board.|rejected|accepted|printed|proposed|approve (อนุมัติ) ตรงข้ามกับ reject (ปฏิเสธ)
+Choose the opposite meaning: Rainfall is <u>scarce</u> in this area.|plentiful|rare|seasonal|limited|scarce (ขาดแคลน) ตรงข้ามกับ plentiful (อุดมสมบูรณ์)
+Choose the opposite meaning: He made a <u>deliberate</u> mistake.|accidental|planned|terrible|small|deliberate (โดยเจตนา) ตรงข้ามกับ accidental (โดยบังเอิญ)
+Choose the opposite meaning: Attendance is <u>voluntary</u>.|required|free|expected daily|unpaid|voluntary (สมัครใจ) ตรงข้ามกับ required (จำเป็นต้องทำ)
+Choose the opposite meaning: The region is <u>prosperous</u>.|poor|wealthy|crowded|peaceful|prosperous (มั่งคั่ง) ตรงข้ามกับ poor
+Choose the opposite meaning: The witness gave an <u>accurate</u> account.|incorrect|exact|early|honest|accurate (ถูกต้องแม่นยำ) ตรงข้ามกับ incorrect
+Choose the opposite meaning: The glass is <u>fragile</u>.|strong|delicate|clean|empty|fragile (เปราะบาง) ตรงข้ามกับ strong
+You must fill in this ______ form before the interview.|application|decoration|celebration|imagination|application form = ใบสมัคร
+The meeting was ______ because the chairman was ill.|postponed|published|purchased|polished|postpone = เลื่อนออกไป
+The government will ______ a new tax next year.|introduce|invite|inherit|imitate|introduce a tax = นำภาษีใหม่มาใช้
+Passengers must show their ______ card before entering the plane.|boarding|credit|birthday|report|boarding card = บัตรขึ้นเครื่อง
+The hospital is short of blood and is asking for ______.|donations|decisions|directions|divisions|donation = การบริจาค
+Our office aims to improve the ______ of public services.|quality|quarter|quarrel|quotation mark|quality = คุณภาพ
+There is a ______ of 500 baht for parking here.|fine|prize|salary|fare|fine = ค่าปรับ ส่วน fare = ค่าโดยสาร
+Please keep the ______ as proof of payment.|receipt|recipe|reception|recycle|receipt = ใบเสร็จ ส่วน recipe = สูตรอาหาร
+The two countries signed a trade ______.|agreement|argument|apartment|accident|trade agreement = ข้อตกลงการค้า
+The police are ______ the cause of the fire.|investigating|inviting|inventing|investing|investigate = สอบสวน
+All staff must attend the training; it is not ______.|optional|official|original|ordinary|optional = เลือกได้ (ไม่บังคับ)
+The farmers suffered from a long ______ with no rain for six months.|drought|flood|storm|earthquake|ไม่มีฝนหกเดือน = drought (ภัยแล้ง)
+The ______ for submitting applications is 30 June.|deadline|headline|pipeline|outline|deadline = กำหนดส่ง
+We appreciate your ______ while we repair the elevator.|patience|patient|payment|pattern|patience = ความอดทน ส่วน patient = ผู้ป่วย
+The new law will ______ consumers from false advertising.|protect|prevent|produce|promise|protect someone from = ปกป้องจาก
+He was ______ to senior officer after five years of hard work.|promoted|pronounced|provided|proved|be promoted = ได้เลื่อนตำแหน่ง
+She has a strong ______ in public health; she worked as a nurse for ten years.|background|backyard|feedback|backpack|background = ภูมิหลัง ประสบการณ์
+The museum attracts thousands of ______ every month.|visitors|visions|vitamins|villains|visitors = ผู้เข้าชม
+Please ______ your phone during the ceremony.|switch off|take off|get off|see off|switch off = ปิด (เครื่อง) ส่วน take off = ถอด/บินขึ้น
+The committee will ______ the proposal and give its opinion next week.|look into|look after|look like|look up to|look into = ตรวจสอบพิจารณา ส่วน look after = ดูแล
+We have run ______ paper. Could you order some more?|out of|into|away|after|run out of = หมด
+The fire was finally put ______ at midnight.|out|on|off|up|put out = ดับไฟ
+The team will carry ______ a survey next month.|out|off|away|over|carry out = ดำเนินการ
+Employees are ______ to a free health check every year.|entitled|titled|enjoyed|enlarged|be entitled to = มีสิทธิได้รับ
+Climate change is a global ______ that needs cooperation.|issue|tissue|menu|costume|issue = ประเด็นปัญหา

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>สนามซ้อม ก.พ. 2570</title>
+<meta name="claude:search" content="Thai civil service exam (ก.พ. ภาค ก) practice app for 2570. Ten mock exams of 100 different questions each, with answers and worked explanations. A person takes a set in practice or timed mode, drills by topic, repeats missed questions and sees scores against the pass marks. It also has a key-point summary of 18 topics, a dated study plan and a box to ask Claude about anything unclear. It looks like a pink OMR answer sheet. Also called แนวข้อสอบ ก.พ., quiz or test simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@600;700&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1319);--ink:light-dark(#2a2028,#f6e9ef);--mute:light-dark(#6b5a65,#c3a9b6);--rose:light-dark(#c2185b,#ff86b0);--on:light-dark(#fff,#2b0a19);--pale:light-dark(#fdeaf1,#33202b);--line:light-dark(#eeb9cd,#65394d);--lead:light-dark(#39333a,#efe3e9);--ok:light-dark(#17713f,#7bd9a0);--okbg:light-dark(#e6f5ec,#15301f);--no:light-dark(#9a4a00,#ffb46b);--nobg:light-dark(#fff0df,#3a2611)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Sarabun,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bai Jamjuree",Sarabun,Thonburi,Tahoma,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.2}h2{font-size:26px;line-height:1.3}h3{font-size:19px;line-height:1.4}
+h1:focus{outline:0}p{margin:0;max-width:68ch}a{color:var(--rose)}
+.w{max-width:1160px;margin:auto;padding-inline:16px}
+button,select,.btn{font:600 16px/1.3 Sarabun,Thonburi,Tahoma,sans-serif;min-height:44px;border-radius:8px;cursor:pointer;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);padding:8px 16px}
+button:hover,select:hover{border-color:var(--rose)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.pri{background:var(--rose);border-color:var(--rose);color:var(--on)}button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+.mute{color:var(--mute);font-size:15px}.num{font-variant-numeric:tabular-nums}
+nav{border-bottom:1.5px solid var(--line)}nav .w{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;min-height:48px;padding:12px 9px;text-decoration:none;color:var(--ink);font-weight:600;font-size:16px;line-height:24px;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--rose);border-color:var(--rose)}
+.hero{background:var(--pale)}.hero .w{display:grid;gap:26px;padding-block:30px 34px}
+.hero .t{display:grid;gap:14px;align-content:center;justify-items:start}
+.sheet{background:var(--bg);border:1.5px solid var(--rose);padding:14px 12px 10px;border-radius:4px}
+.sheet svg{display:block;width:100%;height:auto}.sheet .row{font-size:14px;color:var(--rose);font-weight:600;margin-bottom:8px}
+section{padding-block:34px}section>.w,.stackv{display:grid;gap:16px}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.set{text-align:start;display:grid;gap:8px;padding:14px 16px;font-weight:400}.set b{font:700 20px/1.3 "Bai Jamjuree",Sarabun,sans-serif}
+.strip{display:grid;grid-template-columns:repeat(50,1fr);gap:2px 1px}.strip i{aspect-ratio:1;border-radius:50%;border:1px solid var(--line)}
+.strip .r{background:var(--ok);border-color:var(--ok)}.strip .x{background:var(--no);border-color:var(--no)}.strip .d{background:var(--lead);border-color:var(--lead)}
+.bar{height:12px;background:var(--pale);border-radius:6px;position:relative}.bar i{display:block;height:100%;border-radius:6px;background:var(--rose)}
+.hero .bar{background:var(--bg)}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
+.big{font:700 38px/1.1 "Bai Jamjuree",Sarabun,sans-serif}
+.tag{font-weight:700;font-size:15px}.ok{color:var(--ok)}.no{color:var(--no)}
+.quiz{display:grid;gap:22px;padding-block:18px 40px}
+.top{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1.5px solid var(--line)}.top .w{padding-block:8px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.time{font-weight:700;font-size:19px}.pz{color:var(--mute);opacity:.75}
+.ctx{background:var(--pale);padding:14px 16px;border-radius:6px;white-space:pre-line}
+.q{font-size:19px;white-space:pre-line;font-weight:600;line-height:1.6;max-width:70ch}
+.opts{display:grid;gap:10px}.opt{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;text-align:start;font-weight:400;font-size:17px;line-height:1.5;padding:10px 14px;width:100%}
+.opt .b{width:34px;height:26px;border:1.8px solid var(--rose);border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--rose)}
+.opt.sel{border-color:var(--lead)}.opt.sel .b{background:var(--lead);border-color:var(--lead);color:var(--bg)}
+.opt.r{background:var(--okbg);border-color:var(--ok)}.opt.x{background:var(--nobg);border-color:var(--no)}.opt:disabled{opacity:1;color:var(--ink)}
+.exp{border-top:2px solid var(--rose);padding-top:12px;white-space:pre-line;max-width:72ch}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.pal button{padding:0;border-radius:22px;font-size:15px;position:relative}.pal .d{background:var(--lead);color:var(--bg);border-color:var(--lead)}
+.pal .r{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.pal .x{background:var(--nobg);color:var(--no);border-color:var(--no)}
+.pal .f::after{content:"";position:absolute;top:-2px;inset-inline-end:2px;width:12px;height:12px;border-radius:50%;background:var(--rose);border:2px solid var(--bg)}
+.pal .c{outline:3px solid var(--rose);outline-offset:1px}
+aside{display:none}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}caption{text-align:start;font-weight:600;padding-bottom:6px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}.dt td:not(:first-child),.dt th:not(:first-child){text-align:end;white-space:nowrap}
+dialog{border:1.5px solid var(--rose);border-radius:10px;background:var(--bg);color:var(--ink);padding:20px;width:min(560px,calc(100vw - 24px));max-height:88vh;overflow:auto}dialog::backdrop{background:#2a0c1a99}
+.mode{display:grid;gap:2px;text-align:start;padding:12px 16px;width:100%}.mode span{font-weight:400;font-size:15px;color:var(--mute)}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}legend{font-weight:700;padding:0 0 8px}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:8px;font-weight:400;font-size:16px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--rose);flex:none}.chk:has(:checked){background:var(--pale);border-color:var(--rose)}
+.rev{border-top:1.5px solid var(--line);padding-top:20px;display:grid;gap:12px}
+footer{background:var(--pale);padding-block:24px;font-size:15px}
+ul{margin:0;padding-inline-start:22px;display:grid;gap:8px;max-width:72ch}
+.rank{display:grid;gap:4px;font-size:16px}.rank a{display:grid;grid-template-columns:minmax(0,12em) 1fr 4.6em;gap:10px;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}.rank a:hover span:first-child{text-decoration:underline}.rank .num{text-align:end;font-weight:700}
+.topic{border-top:1.5px solid var(--line);padding-top:20px;display:grid;gap:14px;scroll-margin-top:12px}.topic h4{margin:0 0 6px;font-size:16px;color:var(--rose)}
+.cols{display:grid;gap:18px 32px}ol{margin:0;padding-inline-start:24px;display:grid;gap:6px}.topic ul{gap:6px}
+textarea,input[type=date]{font:16px/1.5 Sarabun,Thonburi,Tahoma,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}textarea{width:100%;min-height:104px;resize:vertical}
+.qa{border-top:1.5px solid var(--line);padding-top:16px;display:grid;gap:10px}.ans{white-space:pre-line;max-width:72ch;overflow-wrap:anywhere}
+.tl{display:grid;gap:12px}.tl .row{margin-bottom:4px}
+@media(min-width:760px){.cols{grid-template-columns:1.35fr 1fr}}
+@media(min-width:860px){.hero .w{grid-template-columns:1fr 1.15fr;padding-block:46px}.quiz.two{grid-template-columns:minmax(0,1fr) 300px;gap:36px}aside{display:grid;gap:14px;align-content:start;position:sticky;top:78px;max-height:calc(100vh - 90px);overflow:auto;padding:4px}.mob{display:none}}
+@media(max-width:600px){.top .row{gap:6px}.top button{padding-inline:9px;font-size:15px}.time{font-size:17px}nav .w{padding-inline:6px;gap:0;justify-content:space-between}nav a{padding-inline:6px;font-size:15px}table{font-size:14px}th,td{padding:7px 6px}body{font-size:16px}.q{font-size:18px}}
+</style></head><body>
+<nav aria-label="เมนูหลัก"><div class="w"><a href="#home">ชุดข้อสอบ</a><a href="#focus">สรุปเน้น</a><a href="#guide">แนวทาง</a><a href="#ask">ถาม</a><a href="#drill">ฝึก</a><a href="#stats">สถิติ</a></div></nav>
+<main id="app"><section><div class="w"><h1>สนามซ้อม ก.พ. 2570</h1><p>กำลังเปิดชุดข้อสอบ</p></div></section></main>
+<footer><div class="w stackv"><p>แนวข้อสอบชุดนี้แต่งขึ้นใหม่เพื่อฝึกฝน ไม่ใช่ข้อสอบจริง และไม่ได้จัดทำโดยสำนักงาน ก.พ. ข้อกฎหมายควรตรวจกับตัวบทฉบับล่าสุดก่อนสอบ</p><p id="sync" role="status" class="mute"></p></div></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg'),L=['ก','ข','ค','ง'];
+const SUB={an:{n:'คิดวิเคราะห์',f:'ความสามารถในการคิดวิเคราะห์',q:50},en:{n:'ภาษาอังกฤษ',f:'ภาษาอังกฤษ',q:25},gv:{n:'ข้าราชการที่ดี',f:'ความรู้และลักษณะการเป็นข้าราชการที่ดี',q:25}};
+const TOP={an:['อนุกรม','คณิตศาสตร์ทั่วไป','ข้อมูลตาราง','เงื่อนไขสัญลักษณ์','เงื่อนไขภาษา','อุปมาอุปไมย','เรียงประโยค','อ่านและสรุปความ'],en:['Conversation','Vocabulary','Grammar','Reading'],gv:['ระเบียบบริหารราชการแผ่นดิน','บริหารกิจการบ้านเมืองที่ดี','วิธีปฏิบัติราชการทางปกครอง','ความผิดต่อตำแหน่งหน้าที่','ความรับผิดทางละเมิด','มาตรฐานทางจริยธรรม']};
+const FULL=3*3600,SETS=[1,2,3,4,5,6,7,8,9,10],KEY='ocsc2570';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const txt=s=>esc(s).replaceAll('&#60;u&#62;','<u>').replaceAll('&#60;/u&#62;','</u>');
+const now=()=>Date.now(),pass=s=>s==='en'?50:s==='an'&&S.deg==='m'?65:60;
+const empty=()=>({v:1,t:0,wipe:0,deg:'b',act:{},done:{},hist:[],last:{},lu:0,exam:'2027-03-26',chat:[],cw:0});
+let S=empty(),Q={},db=null,ref=null,revF='wrong',revS='all',ready=false;
+
+/* คลังข้อสอบ */
+const loads={};
+const load=n=>loads[n]??=fetch(`set${n}.json`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(a=>{a.forEach(x=>Q[x.id]=x);return a}).catch(e=>{delete loads[n];throw e});
+const need=ids=>Promise.all([...new Set(ids.map(i=>i.split('-')[0]))].map(load));
+const ids=n=>Array.from({length:100},(_,i)=>`${n}-${i+1}`);
+const lastOf=id=>{const[n,i]=id.split('-');return(S.last[n]||'')[i-1]||'.'};
+const setLast=(id,v)=>{const[n,i]=id.split('-'),a=(S.last[n]||'.'.repeat(100)).split('');a[i-1]=v;S.last[n]=a.join('');S.lu=now()};
+
+/* บันทึกความคืบหน้า */
+const clean=o=>o&&typeof o==='object'&&o.v===1?{...empty(),...JSON.parse(JSON.stringify(o))}:null;
+const merge=(a,b)=>{ // รวมข้อมูลสองเครื่อง ของใหม่กว่าชนะ
+  if(!b)return a;if(!a)return b;
+  const w=Math.max(a.wipe,b.wipe),nw=a.t>=b.t?a:b,o={...empty(),t:nw.t,deg:nw.deg,exam:nw.exam,wipe:w,cw:Math.max(a.cw,b.cw)};
+  const ch={};[...b.chat,...a.chat].forEach(x=>{if(x.at>o.cw)ch[x.at]=x});o.chat=Object.values(ch).sort((x,y)=>x.at-y.at).slice(-20);
+  const h={};[...a.hist,...b.hist].forEach(x=>{if(x.at>w)h[x.id]=x});
+  o.hist=Object.values(h).sort((x,y)=>x.at-y.at).slice(-200);
+  for(const f of['act','done'])for(const s of[a,b])for(const k in s[f]){const x=s[f][k];if(x.u>w&&!(f==='act'&&h[x.id])&&(!o[f][k]||o[f][k].u<x.u))o[f][k]=x}
+  const[p,q]=a.lu>=b.lu?[a,b]:[b,a];o.lu=p.lu;
+  for(const n of SETS){const x=p.lu>w&&p.last[n],y=q.lu>w&&q.last[n];if(x||y)o.last[n]=Array.from({length:100},(_,i)=>x&&x[i]!=='.'?x[i]:y?y[i]:'.').join('')}
+  return o};
+const say=m=>$('#sync').textContent=m;
+let busy=false,dirty=false,tm=0,localOk=true;
+const save=()=>{S.t=now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{localOk=false}dirty=true;clearTimeout(tm);tm=setTimeout(push,1500)};
+const push=async()=>{if(!ref||busy||!dirty)return;busy=true;dirty=false;
+  try{await ref.set(JSON.parse(JSON.stringify(S)));say('บันทึกความคืบหน้าแล้ว เปิดจากเครื่องอื่นด้วยบัญชีเดียวกันก็ทำต่อได้')}
+  catch{dirty=true;say('บันทึกออนไลน์ไม่สำเร็จ ตอนนี้เก็บไว้ในเบราว์เซอร์นี้ และจะลองใหม่เมื่อตอบข้อถัดไป');busy=false;return}
+  busy=false;if(dirty)push()};
+const connect=async()=>{const local=()=>say(localOk?'ความคืบหน้าเก็บไว้ในเบราว์เซอร์นี้เท่านั้น':'เบราว์เซอร์นี้ไม่ให้บันทึก ความคืบหน้าจะหายเมื่อปิดหน้า');local();
+  try{const d=await window.claude?.use?.('db'),u=await window.claude?.use?.('user');if(!d||!u)return;
+    const id=await u.id();if(!id)return;const r=d.doc('data/users/'+id+'/progress'),s=await r.get();
+    if(!s.exists&&s.metadata?.fromCache)return;
+    const c=s.exists?clean(s.data()):null,before=JSON.stringify(S);if(c)S=merge(S,c);ref=r;
+    if(c&&JSON.stringify(S)!==before&&!dlg.open&&location.hash!=='#drill'&&document.activeElement?.tagName!=='TEXTAREA')render(false);
+    say('ความคืบหน้าบันทึกไว้กับบัญชีของคุณ เปิดจากเครื่องอื่นก็ทำต่อได้');if(dirty)push();
+  }catch{local()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){tick(true);clearTimeout(tm);push()}});
+
+/* การทำข้อสอบ: ans เก็บเลขตัวเลือกเดิม, ord เก็บลำดับที่แสดง */
+const logic=q=>q.o[0].startsWith('ข้อสรุปทั้งสอง');
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const begin=async(key,title,list,mode,shuffle)=>{
+  try{await need(list)}catch{return fail(()=>begin(key,title,list,mode,shuffle))}
+  S.act[key]={id:now().toString(36)+(Math.random()*1e4|0),key,title,ids:list,mode,ans:'-'.repeat(list.length),flag:'0'.repeat(list.length),ord:list.map(i=>shuffle&&!logic(Q[i])?mix([0,1,2,3]).join(''):'0123'),pos:0,left:Math.round(FULL*list.length/100),used:0,u:now()};
+  save();if(dlg.open)dlg.close();go('quiz-'+key)};
+const put=(s,i,c)=>s.slice(0,i)+c+s.slice(i+1);
+const score=(a)=>{const r={};a.ids.forEach((id,i)=>{const s=Q[id].s,t=Q[id].t;for(const k of[s,'t:'+t]){r[k]??=[0,0];r[k][1]++;if(+a.ans[i]===Q[id].a)r[k][0]++}});return r};
+const finish=key=>{const a=S.act[key];if(!a)return;const r=score(a);
+  a.ids.forEach((id,i)=>{if(a.mode==='exam'&&a.ans[i]!=='-')setLast(id,+a.ans[i]===Q[id].a?'1':'0')});
+  const sub={};for(const k in SUB)if(r[k])sub[k]=r[k];
+  a.u=now();S.done[key]=a;delete S.act[key];S.hist.push({id:a.id,key,title:a.title,mode:a.mode,at:now(),used:Math.round(a.used),sub});S.hist=S.hist.slice(-200);
+  save();push();revF='wrong';revS='all';go('result-'+key)};
+
+/* เวลา */
+let mark=0,kept=0;
+const cur=()=>{const h=location.hash;return h.startsWith('#quiz-')?S.act[h.slice(6)]:null};
+const clock=s=>{s=Math.max(0,Math.ceil(s));return`${s/3600|0}:${String((s/60|0)%60).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
+const tick=force=>{const a=cur(),n=now();if(!a||!mark||!ready){mark=a?n:0;return}
+  const d=(n-mark)/1000;mark=n;if(a.pz)return;a.used+=d;if(a.mode==='exam')a.left-=d;const e=$('#time');if(e)e.textContent=clock(a.mode==='exam'?a.left:a.used);
+  if(a.mode==='exam'&&a.left<=0){if(dlg.open)dlg.close();finish(a.key);return}
+  if(force||n-kept>20000){kept=n;a.u=n;save()}};
+setInterval(tick,1000);
+
+/* ชิ้นส่วนหน้าจอ */
+const sheetSvg=(marks)=>{let o='';const C=25,cw=20,rh=17,bh=100;
+  for(let b=0;b<4;b++){const y=b*bh;for(let r=0;r<4;r++)o+=`<text x="7" y="${y+34+r*rh}" font-size="11" font-weight="700" text-anchor="middle" fill="var(--rose)">${L[r]}</text>`;
+    for(let c=0;c<C;c++){const i=b*C+c,x=26+c*cw,m=marks[i];if(c%5===4||c===0)o+=`<text x="${x}" y="${y+14}" font-size="11" text-anchor="middle" fill="var(--rose)">${i+1}</text>`;
+      if((c/5|0)%2===0&&c%5===0)o+=`<rect x="${x-10}" y="${y+19}" width="100" height="70" fill="var(--pale)"/>`;
+      for(let r=0;r<4;r++)o+=`<ellipse cx="${x}" cy="${y+30+r*rh}" rx="7.4" ry="5.6" ${m===r?'fill="var(--lead)" stroke="var(--lead)"':'fill="var(--bg)" stroke="var(--rose)"'} stroke-width="1.1"/>`}}
+  return`<svg viewBox="0 0 516 392" aria-hidden="true">${o}</svg>`};
+const shown=a=>a?a.ids.map((_,i)=>a.ans[i]==='-'?-1:a.ord[i].indexOf(a.ans[i])):[];
+const answered=a=>a.ids.length-[...a.ans].filter(c=>c==='-').length;
+const pc=([a,b])=>b?Math.round(a/b*100):0;
+const bar=(p,at)=>`<div class="bar"><i style="width:${p}%"></i>${at?`<u style="left:${at}%"></u>`:''}</div>`;
+const day=t=>new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'});
+const total=h=>Object.values(h.sub).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]);
+const passed=h=>Object.keys(SUB).every(k=>h.sub[k]&&h.sub[k][0]/h.sub[k][1]*100>=pass(k));
+const nWrong=()=>Object.values(S.last).join('').split('0').length-1;
+const data=q=>(q.ctx?`<div class="ctx">${txt(q.ctx)}</div>`:'')+(q.tb?`<div class="scroll"><table class="dt"><caption>${esc(q.tb.c)}</caption><tr>${q.tb.h.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr>${q.tb.r.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`:'');
+const options=(q,a,i,open)=>`<div class="opts" role="group" aria-label="ตัวเลือก">${[...a.ord[i]].map((o,k)=>{o=+o;const me=a.ans[i]===String(o),r=open&&o===q.a,x=open&&me&&!r;
+  return`<button class="opt ${me?'sel':''} ${r?'r':''} ${x?'x':''}" data-o="${o}" aria-pressed="${me}" ${open?'disabled':''}><span class="b">${L[k]}</span><span>${txt(q.o[o])}</span>${r?'<span class="tag ok">✓ เฉลย</span>':x?'<span class="tag no">✕ ที่ตอบ</span>':'<span></span>'}</button>`}).join('')}</div>`;
+const explain=q=>`<div class="exp"><h3>วิธีคิด</h3>${txt(q.e)}</div><div><button data-ask="${q.id}">ไม่เข้าใจข้อนี้ ถามต่อ</button></div>`;
+
+/* หน้าต่าง */
+const box=(title,body)=>{dlg.innerHTML=`<div class="stackv"><div class="row sp"><h2 id="dt">${title}</h2><button data-act="close" aria-label="ปิด">ปิด</button></div>${body}</div>`;if(!dlg.open)dlg.showModal()};
+const fail=again=>{box('เปิดข้อสอบไม่สำเร็จ','<p>โหลดชุดข้อสอบไม่ได้ ตรวจสัญญาณอินเทอร์เน็ตแล้วลองอีกครั้ง</p><button class="pri" id="again">ลองอีกครั้ง</button>');$('#again').onclick=()=>{dlg.close();again()}};
+const openSet=n=>{const k='set-'+n,a=S.act[k],d=S.done[k];
+  box('ชุดที่ '+n,`${a?`<button class="mode pri" data-go="quiz-${k}">ทำต่อข้อ ${a.pos+1}<span style="color:inherit">ตอบแล้ว ${answered(a)} จาก 100 ข้อ แบบ${a.mode==='exam'?'สอบจริง':'ฝึกทำ'}</span></button><p class="mute">หรือเริ่มใหม่ คำตอบที่ค้างอยู่จะถูกแทนที่</p>`:''}
+  <button class="mode" data-start="${n}" data-mode="practice">ฝึกทำ<span>เห็นเฉลยและวิธีคิดทันทีหลังตอบแต่ละข้อ ไม่จำกัดเวลา กดหยุดเวลาเพื่ออ่านคำอธิบายได้</span></button>
+  <button class="mode" data-start="${n}" data-mode="exam">สอบจริง<span>จับเวลา 3 ชั่วโมง แก้คำตอบได้ เห็นเฉลยเมื่อส่งข้อสอบ เวลาหยุดเมื่อออกจากหน้า</span></button>
+  ${d?`<button class="mode" data-go="result-${k}">ดูผลและเฉลยครั้งล่าสุด<span>รอบใหม่จะสลับลำดับตัวเลือก ให้ไม่จำตำแหน่งคำตอบ</span></button>`:''}`)};
+
+/* หน้าต่าง ๆ */
+const V={};
+V.home=()=>{const acts=Object.values(S.act).sort((a,b)=>b.u-a.u),a=acts[0],next=SETS.find(n=>!S.hist.some(h=>h.key==='set-'+n))||1,w=nWrong();
+  const show=a||S.done['set-'+next]||null,done=new Set(S.hist.filter(h=>h.key.startsWith('set-')).map(h=>h.key)).size;
+  return`<div class="hero"><div class="w"><div class="t"><h1 tabindex="-1">สนามซ้อม ก.พ. 2570</h1><p>แนวข้อสอบภาค ก 10 ชุด ชุดละ 100 ข้อ ไม่ซ้ำกันทั้ง 1,000 ข้อ มีเฉลยพร้อมวิธีคิด ทำซ้ำได้ไม่จำกัด</p>
+  <div class="row">${a?`<button class="pri" data-go="quiz-${a.key}">ทำต่อ ${esc(a.title)} ข้อ ${a.pos+1}</button>`:`<button class="pri" data-set="${next}">เริ่มทำชุดที่ ${next}</button>`}${w?`<button data-act="wrong">ทบทวนข้อที่ผิด ${w} ข้อ</button>`:''}</div>
+  <p class="mute">${done?`ทำจบแล้ว ${done} จาก 10 ชุด`:'ชุดที่ 1 เหมาะกับการวัดพื้นฐานก่อนเริ่มอ่าน'}</p></div>
+  <div class="sheet" role="img" aria-label="กระดาษคำตอบ ตอบแล้ว ${show?answered(show):0} ข้อ"><div class="row sp"><span>กระดาษคำตอบ ${a?esc(a.title):'ชุดที่ '+next}</span><span class="num">${show?answered(show):0}/${show?show.ids.length:100}</span></div>${sheetSvg(shown(show))}</div></div></div>
+  <section style="padding-bottom:0"><div class="w"><div class="row"><button data-go="focus">อ่านสรุปหัวข้อที่ต้องเน้น</button><button data-go="guide">ดูแนวทางสอบและแผนอ่าน</button><button data-go="ask">ถามเรื่องที่ไม่เข้าใจ</button></div></div></section><section><div class="w"><h2>เลือกชุดข้อสอบ</h2><p>ทุกชุดมีคิดวิเคราะห์ 50 ข้อ ภาษาอังกฤษ 25 ข้อ และความรู้การเป็นข้าราชการที่ดี 25 ข้อ</p>
+  <div class="sets">${SETS.map(n=>{const k='set-'+n,A=S.act[k],h=S.hist.filter(x=>x.key===k),b=h.at(-1),l=S.last[n]||'';
+    return`<button class="set" data-set="${n}"><span class="row sp"><b>ชุดที่ ${n}</b>${b?`<span class="tag ${passed(b)?'ok':'no'}">${passed(b)?'✓ ผ่านเกณฑ์':'ยังไม่ผ่านเกณฑ์'}</span>`:''}</span><span class="strip" aria-hidden="true">${Array.from({length:100},(_,i)=>`<i class="${l[i]==='1'?'r':l[i]==='0'?'x':A&&A.ans[i]!=='-'?'d':''}"></i>`).join('')}</span><span class="mute">${A?`ค้างอยู่ข้อ ${A.pos+1} ตอบแล้ว ${answered(A)} ข้อ`:b?`ล่าสุด ${total(b)[0]*2} จาก 200 คะแนน ทำแล้ว ${h.length} รอบ`:'ยังไม่ได้ทำ'}</span></button>`}).join('')}</div></div></section>`};
+
+V.quiz=key=>{const a=S.act[key];if(!a)return V.none();const i=a.pos,q=Q[a.ids[i]],open=a.mode==='practice'&&a.ans[i]!=='-',end=i===a.ids.length-1,good=+a.ans[i]===q.a;
+  return`<div class="top"><div class="w"><span class="num"><b>${esc(a.title)}</b> ข้อ ${i+1}/${a.ids.length}</span><span class="row" style="flex-wrap:nowrap"><span class="time num ${a.pz?'pz':''}" id="time" role="timer" aria-label="${a.mode==='exam'?'เวลาที่เหลือ':'เวลาที่ใช้'}">${clock(a.mode==='exam'?a.left:a.used)}</span>${a.mode==='practice'?`<button data-act="pause" aria-label="${a.pz?'เดินเวลาต่อ':'หยุดเวลา'}">${a.pz?'เดินต่อ':'หยุดเวลา'}</button>`:''}<button class="mob" data-act="palette">ผังข้อ</button></span></div></div>
+  <div class="w quiz two"><div class="stackv" style="align-content:start">${a.pz?'<p class="mute" role="status">หยุดเวลาอยู่ อ่านคำอธิบายได้ตามสบาย เวลาจะเดินต่อเมื่อกด “เดินต่อ” ตอบข้อ หรือเปลี่ยนข้อ</p>':''}<div class="row sp"><h1 tabindex="-1" style="font-size:17px;color:var(--rose)">${SUB[q.s].n}: ${q.t}</h1><button data-act="flag" aria-pressed="${a.flag[i]==='1'}">${a.flag[i]==='1'?'● ปักธงไว้แล้ว':'○ ปักธง'}</button></div>
+  ${data(q)}<div class="q">${txt(q.q)}</div>${options(q,a,i,open)}
+  <div aria-live="polite">${open?`<p class="tag ${good?'ok':'no'}" style="margin-bottom:10px">${good?'✓ ถูกต้อง':'✕ ยังไม่ถูก คำตอบคือข้อ '+L[a.ord[i].indexOf(q.a)]}</p>${explain(q)}`:''}</div>
+  <div class="row sp"><button data-act="prev" ${i?'':'disabled'}>ข้อก่อนหน้า</button>${end?'<button class="pri" data-act="submit">ส่งข้อสอบ</button>':`<button class="${open||a.mode==='exam'?'pri':''}" data-act="next">ข้อถัดไป</button>`}</div>
+  <p class="mute">คีย์บอร์ด: กด 1–4 เพื่อตอบ ลูกศรซ้ายขวาเพื่อเปลี่ยนข้อ</p></div>
+  <aside aria-label="ผังข้อสอบ">${palette(a)}</aside></div>`};
+const palette=a=>`<div class="row sp"><b class="num">ตอบแล้ว ${answered(a)}/${a.ids.length}</b><button data-act="submit">ส่งข้อสอบ</button></div><div class="pal">${a.ids.map((id,i)=>{const s=a.ans[i]==='-'?'':a.mode==='exam'?'d':+a.ans[i]===Q[id].a?'r':'x',f=a.flag[i]==='1';return`<button class="${s} ${f?'f':''} ${i===a.pos?'c':''}" data-at="${i}" aria-label="ข้อ ${i+1}${s?' ตอบแล้ว':''}${f?' ปักธง':''}">${i+1}</button>`}).join('')}</div><p class="mute">จุดสีชมพูคือข้อที่ปักธงไว้</p>`;
+
+V.result=key=>{const a=S.done[key];if(!a)return V.none();const r=score(a),full=a.ids.length===100&&key.startsWith('set-'),sub=Object.keys(SUB).filter(k=>r[k]),ok=sub.every(k=>r[k][0]/r[k][1]*100>=pass(k)),sum=sub.reduce((s,k)=>s+r[k][0],0);
+  const weak=Object.entries(r).filter(([k])=>k.startsWith('t:')).map(([k,v])=>[k.slice(2),v]).sort((x,y)=>pc(x[1])-pc(y[1]));
+  const wrong=a.ids.filter((id,i)=>+a.ans[i]!==Q[id].a);
+  return`<div class="hero"><div class="w" style="grid-template-columns:minmax(0,1fr)"><h1 tabindex="-1">${full?(ok?'ผ่านเกณฑ์ทุกวิชา':'ยังไม่ผ่านเกณฑ์ครบทุกวิชา'):`ตอบถูก ${sum} จาก ${a.ids.length} ข้อ`}</h1><p>${esc(a.title)} ${full?`ได้ ${sum*2} จาก 200 คะแนน `:''}ใช้เวลา ${clock(a.used)} ชั่วโมง${full?' เส้นตั้งในแถบคือเกณฑ์ผ่านของแต่ละวิชา':''}</p>
+  <div class="three">${sub.map(k=>`<div class="stackv" style="gap:8px"><h3>${SUB[k].n}</h3><div class="big num">${pc(r[k])}%</div><div style="background:var(--bg);border-radius:6px">${bar(pc(r[k]),pass(k))}</div><p class="tag ${r[k][0]/r[k][1]*100>=pass(k)?'ok':'no'}">ถูก ${r[k][0]} จาก ${r[k][1]} ข้อ เกณฑ์ ${pass(k)}% ${r[k][0]/r[k][1]*100>=pass(k)?'✓ ผ่าน':'ขาดอีก '+(Math.ceil(r[k][1]*pass(k)/100)-r[k][0])+' ข้อ'}</p></div>`).join('')}</div>
+  <div class="row"><button class="pri" data-act="again">${key.startsWith('set-')?'ทำชุดนี้ใหม่':'ทำข้อเดิมใหม่'}</button>${wrong.length?`<button data-act="redo">ทำเฉพาะข้อที่ผิด ${wrong.length} ข้อ</button>`:''}${degree()}</div></div></div>
+  <section><div class="w"><h2>เรื่องที่ควรทบทวนก่อน</h2><div class="three">${weak.map(([t,v])=>`<div><div class="row sp"><span>${t}</span><b class="num">${v[0]}/${v[1]}</b></div>${bar(pc(v))}</div>`).join('')}</div></div></section>
+  <section><div class="w" id="rev">${review(a)}</div></section>`};
+const review=a=>{const list=a.ids.map((id,i)=>i).filter(i=>{const q=Q[a.ids[i]];return(revS==='all'||q.s===revS)&&(revF==='all'||(revF==='flag'?a.flag[i]==='1':+a.ans[i]!==q.a))});
+  return`<h2>เฉลยและวิธีคิด</h2><div class="row"><label>แสดง<select id="rf"><option value="wrong">ข้อที่ผิดหรือไม่ได้ตอบ</option><option value="flag">ข้อที่ปักธง</option><option value="all">ทุกข้อ</option></select></label><label>วิชา<select id="rs"><option value="all">ทุกวิชา</option>${Object.keys(SUB).map(k=>`<option value="${k}">${SUB[k].n}</option>`).join('')}</select></label><span class="mute">${list.length} ข้อ</span></div>
+  ${list.map(i=>{const q=Q[a.ids[i]];return`<article class="rev"><h3>ข้อ ${i+1} <span class="mute">${q.t}${a.ans[i]==='-'?' ไม่ได้ตอบ':''}</span></h3>${data(q)}<div class="q">${txt(q.q)}</div>${options(q,a,i,true)}${explain(q)}</article>`}).join('')||'<p>ไม่มีข้อในเงื่อนไขนี้</p>'}`};
+const degree=()=>`<label class="row" style="font-weight:400">เกณฑ์ผ่าน<select id="deg"><option value="b" ${S.deg==='b'?'selected':''}>ปริญญาตรีหรือต่ำกว่า</option><option value="m" ${S.deg==='m'?'selected':''}>ปริญญาโท</option></select></label>`;
+
+V.drill=()=>`<section><form class="w" id="df"><h1 tabindex="-1">ฝึกเฉพาะเรื่อง</h1><p>เลือกเรื่องที่อยากแก้จุดอ่อน ระบบจะสุ่มข้อจากทั้ง 10 ชุด ถ้าไม่เลือกเลยจะสุ่มทุกเรื่อง</p>
+  ${S.act.drill?`<div class="row"><button type="button" class="pri" data-go="quiz-drill">ทำต่อ ${esc(S.act.drill.title)} ข้อ ${S.act.drill.pos+1}</button></div>`:''}
+  ${Object.keys(TOP).map(k=>`<fieldset><legend>${SUB[k].f}</legend>${TOP[k].map(t=>`<label class="chk"><input type="checkbox" name="t" value="${t}">${t}</label>`).join('')}</fieldset>`).join('')}
+  <div class="row"><label>เลือกจาก<select id="dsrc"><option value="all">ทุกข้อ</option><option value="0">ข้อที่เคยผิด (${nWrong()})</option><option value=".">ข้อที่ยังไม่เคยทำ</option></select></label>
+  <label>จำนวน<select id="dn"><option>10</option><option selected>25</option><option>50</option><option>100</option></select></label>
+  <label>รูปแบบ<select id="dm"><option value="practice">ฝึกทำ เห็นเฉลยทันที</option><option value="exam">จับเวลา เฉลยตอนจบ</option></select></label></div>
+  <p id="dmsg" role="alert" class="no"></p><div><button class="pri">เริ่มฝึก</button></div></form></section>`;
+const drill=async(title,topics,src,n,mode)=>{try{await Promise.all(SETS.map(load))}catch{fail(()=>drill(title,topics,src,n,mode));return true}
+  const g={};for(const s of SETS)for(const id of ids(s)){const q=Q[id];if((!topics.length||topics.includes(q.t))&&(src==='all'||lastOf(id)===src))(g[q.ctx||q.tb?s+q.t+(q.ctx||''):id]??=[]).push(id)}
+  const list=mix(Object.values(g)).flat().slice(0,n);if(!list.length)return false;begin('drill',title,list,mode,true);return true};
+
+const byTopic=()=>{const all={};for(const n of SETS)[...(S.last[n]||'')].forEach((c,i)=>{const q=Q[`${n}-${i+1}`];if(c==='.'||!q)return;const v=all[q.t]??=[0,0];v[1]++;if(c==='1')v[0]++});return all};
+V.stats=()=>{const all=byTopic();
+  const h=[...S.hist].reverse(),seen=Object.values(all).reduce((s,v)=>s+v[1],0);
+  return`<section><div class="w"><h1 tabindex="-1">สถิติ</h1>${seen?`<p>ทำไปแล้ว ${seen.toLocaleString()} จาก 1,000 ข้อ ตัวเลขด้านล่างนับจากคำตอบล่าสุดของแต่ละข้อ</p><div class="three">${Object.keys(TOP).map(k=>`<div class="stackv" style="align-content:start"><h2>${SUB[k].n}</h2>${TOP[k].map(t=>{const v=all[t];return`<div><div class="row sp"><span>${t}</span><b class="num">${v?`${pc(v)}% (${v[0]}/${v[1]})`:'ยังไม่ได้ทำ'}</b></div>${bar(v?pc(v):0,pass(k))}</div>`}).join('')}</div>`).join('')}</div><p class="mute">เส้นตั้งคือเกณฑ์ผ่านของวิชานั้น</p>`:'<p>ยังไม่มีข้อมูล เริ่มทำชุดแรกแล้วผลแยกรายเรื่องจะแสดงที่นี่</p><div><button class="pri" data-set="1">เริ่มทำชุดที่ 1</button></div>'}
+  ${h.length?`<h2>ประวัติการทำ</h2><div class="scroll"><table><tr><th>วันที่</th><th>ชุด</th><th>คิดวิเคราะห์</th><th>อังกฤษ</th><th>ข้าราชการ</th><th>รวม</th></tr>${h.slice(0,50).map(x=>`<tr class="num"><td>${day(x.at)}</td><td>${esc(x.title)}</td>${Object.keys(SUB).map(k=>`<td>${x.sub[k]?pc(x.sub[k])+'%':'–'}</td>`).join('')}<td><b>${total(x).join('/')}</b></td></tr>`).join('')}</table></div>`:''}
+  ${seen||h.length?`<div class="row">${degree()}<button data-act="wipe">ล้างสถิติทั้งหมด</button></div>`:''}</div></section>`};
+
+/* สรุปหัวข้อที่ต้องเน้น */
+let F=null;const loadF=async()=>{if(F)return;const x=await fetch('focus.json');if(!x.ok)throw Error(x.status);F=await x.json()};
+const LAW=[['วิธีปฏิบัติราชการทางปกครอง','https://aihd.mahidol.ac.th/main/AIHD_TH/pdf/พระราชบัญญัติวิธีปฏิบัติราชการทางปกครอง.pdf'],['บริหารกิจการบ้านเมืองที่ดี 2546','https://om.moe.go.th/wp-content/uploads/2023/03/บริหารกิจการบ้านเมืองที่ดี-2546.pdf'],['ฉบับแก้ไข 2562','https://om.moe.go.th/wp-content/uploads/2023/03/บริหารกิจการบ้านเมืองที่ดี-2-2562.pdf'],['ประมวลกฎหมายอาญา หมวดตำแหน่งหน้าที่ราชการ','https://www.drthawip.com/node/28938'],['คู่มือ พ.ร.บ.มาตรฐานทางจริยธรรม','https://op.mahidol.ac.th/la/wp-content/uploads/2023/11/คู่มือ-พรบ-มาตรฐานทางจริยธรรม-ภาษาไทย.pdf']];
+const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+V.focus=()=>{const all=byTopic(),low=t=>all[t.t]&&all[t.t][1]>=5&&pc(all[t.t])<pass(t.s),rank=[...F].sort((a,b)=>low(b)-low(a)||b.n-a.n);
+  return`<div class="hero"><div class="w" style="grid-template-columns:minmax(0,1fr)"><h1 tabindex="-1">สรุปหัวข้อที่ต้องเน้น</h1><p>เรียงตามคะแนนต่อชุด 200 คะแนน เรื่องที่คุณทำได้ต่ำกว่าเกณฑ์จะขึ้นมาก่อน น้ำหนักนี้เป็นการประเมินตามโครงสร้างในแอป ไม่ใช่ตัวเลขจากประกาศ</p>
+  <div class="rank">${rank.map(t=>`<a href="#focus" data-jump="${t.id}"><span>${t.t}${low(t)?` <b class="no">ได้ ${pc(all[t.t])}%</b>`:''}</span>${bar(t.n*10)}<span class="num">${t.n*2} คะแนน</span></a>`).join('')}</div></div></div>
+  ${Object.keys(SUB).map(k=>`<section style="padding-bottom:6px"><div class="w"><h2>${SUB[k].f}</h2>${k==='gv'?'<p class="mute">เลขมาตราและจำนวนวันยังไม่ได้เทียบกับตัวบทครบทุกข้อ ตรวจก่อนท่องได้ที่ตัวบท: '+LAW.map(([n,u])=>`<a href="${u}">${n}</a>`).join(', ')+'</p>':''}
+  ${F.filter(t=>t.s===k).map(t=>{const v=all[t.t];return`<article class="topic" id="t-${t.id}"><div><h3>${t.t} <span class="mute">${t.n} ข้อ ${t.n*2} คะแนน${v?` คุณทำได้ ${pc(v)}%`:''}</span></h3><p>${esc(t.lead)}</p></div>
+  <div class="cols"><div><h4>ต้องจำ</h4><ul>${li(t.must)}</ul></div><div class="stackv" style="align-content:start"><div><h4>วิธีทำ</h4><ol>${li(t.how)}</ol></div><div><h4>จุดที่มักพลาด</h4><ul>${li(t.trap)}</ul></div></div></div>
+  <div class="row"><button data-train="${t.id}">ฝึกเรื่องนี้ 10 ข้อ</button><button data-askt="${t.id}">ถามเรื่องนี้</button></div></article>`}).join('')}</div></section>`).join('')}`};
+
+/* ช่องถาม */
+let sample=null,sState='wait',web=false,useWeb=false,cx=null,draft='',run=null,askErr='';
+const ctxOf=()=>cx?.q&&Q[cx.q]?{label:`ข้อสอบชุดที่ ${cx.q.split('-')[0]} ข้อ ${cx.q.split('-')[1]} (${Q[cx.q].t})`,body:(q=>`ข้อสอบที่ผู้เรียนถาม\nเรื่อง: ${q.t}\n${q.ctx?'ข้อมูลประกอบ:\n'+q.ctx+'\n':''}${q.tb?'ตาราง: '+JSON.stringify(q.tb)+'\n':''}โจทย์: ${q.q}\n${q.o.map((o,i)=>`- ${o}${i===q.a?' (เฉลยในแอป)':''}`).join('\n')}\nคำอธิบายในแอป: ${q.e}`)(Q[cx.q])}
+  :cx?.t&&F?.find(t=>t.id===cx.t)?(t=>({label:'เรื่อง'+t.t,body:`ผู้เรียนกำลังอ่านสรุปเรื่อง ${t.t}\nต้องจำ: ${t.must.join(' / ')}\nวิธีทำ: ${t.how.join(' / ')}`}))(F.find(t=>t.id===cx.t)):null;
+const RULES='คุณเป็นติวเตอร์สอบ ก.พ. ภาค ก ตอบเป็นภาษาไทยที่เข้าใจง่าย กระชับ ตรงคำถาม เริ่มจากคำตอบหรือจุดที่ผู้เรียนน่าจะติด แล้วอธิบายทีละขั้น ถ้าเหมาะให้ยกตัวอย่างใหม่สั้น ๆ หนึ่งตัวอย่าง คิดทวนเฉลยในแอปด้วยตัวเอง ถ้าเห็นว่าเฉลยหรือคำอธิบายผิดให้บอกตรง ๆ เรื่องกฎหมาย ถ้าไม่แน่ใจเลขมาตรา จำนวนวัน หรือการแก้ไขล่าสุด ให้บอกว่าไม่แน่ใจและให้ตรวจตัวบท ห้ามแต่งข้อมูล ห้ามอ้างว่ารู้ข้อสอบจริง ตอบเป็นข้อความธรรมดา ขึ้นบรรทัดใหม่ได้ ไม่ใช้ markdown ไม่ใช้ตาราง';
+const plain=s=>s.replace(/\*\*|^#+ /gm,'');
+const SUGG=['อธิบายใหม่แบบง่ายกว่านี้','ขอตัวอย่างอีกข้อพร้อมวิธีทำ','ทำไมตัวเลือกอื่นถึงผิด'],SUG0=['เงื่อนไขสัญลักษณ์ “ไม่แน่ชัด” ดูอย่างไร','คำสั่งทางปกครองต่างจากกฎอย่างไร','ควรเริ่มอ่านวิชาไหนก่อน'];
+const src=a=>a?.length?`<div class="mute">แหล่งที่พบ<ul>${a.map(x=>`<li><a href="${esc(x.url)}">${esc(x.title||x.url)}</a></li>`).join('')}</ul></div>`:'';
+V.ask=()=>{const c=ctxOf();return`<section><div class="w"><h1 tabindex="-1">ถามเรื่องที่ไม่เข้าใจ</h1><p>พิมพ์ถามได้ทั้งโจทย์ เนื้อหา และการเตรียมสอบ Claude จะอธิบายให้ คำตอบอาจผิดได้ เรื่องกฎหมายควรตรวจตัวบทอีกครั้ง</p>
+  ${sState==='off'?'<p class="no" role="status">ช่องถามใช้ได้เมื่อเปิดหน้านี้ใน claude.ai และลงชื่อเข้าใช้ ตอนนี้ยังเชื่อมต่อไม่ได้</p>':`
+  ${c?`<div class="ctx row sp"><span>กำลังถามเกี่ยวกับ <b>${esc(c.label)}</b></span><span class="row">${cx.from?`<button data-go="${esc(cx.from)}">กลับไปที่เดิม</button>`:''}<button data-act="unctx">ถามเรื่องอื่น</button></span></div>`:''}
+  <form id="af" class="stackv" style="gap:12px"><label>คำถามของคุณ<textarea id="aq" maxlength="1500" placeholder="เช่น ข้อนี้ทำไมต้องหารด้วยปีเดิม">${esc(draft)}</textarea></label>
+  <div class="row">${(cx?.q?SUGG:c?[...SUGG.slice(0,2),'มีเทคนิคจำให้แม่นไหม']:SUG0).map(x=>`<button type="button" data-sug="${x}">${x}</button>`).join('')}</div>
+  ${web?`<label class="chk" style="justify-self:start"><input type="checkbox" id="aw" ${useWeb?'checked':''}>ค้นเว็บช่วยยืนยัน เหมาะกับกฎหมายและกำหนดการ ใช้เวลานานขึ้น</label>`:''}
+  <div class="row"><button class="pri" ${run||sState==='wait'?'disabled':''}>${sState==='wait'?'กำลังเชื่อมต่อ':'ส่งคำถาม'}</button>${run?'<button type="button" data-act="stop">หยุดตอบ</button>':''}<span class="mute">ใช้โควตาบัญชี Claude ของผู้ถาม ครั้งแรกจะขออนุญาตก่อน</span></div></form>`}
+  <p id="aerr" role="alert" class="no">${esc(askErr)}</p>
+  ${run?`<article class="qa"><h3>${esc(run.q)}</h3><div class="ans" id="live">${esc(plain(run.a)||'กำลังคิดคำตอบ')}</div></article>`:''}
+  ${[...S.chat].reverse().map(x=>`<article class="qa"><h3>${esc(x.q)}</h3>${x.c?`<p class="mute">${esc(x.c)}</p>`:''}<div class="ans">${esc(x.a)}</div>${src(x.s)}</article>`).join('')}
+  ${S.chat.length?'<div><button data-act="clearchat">ล้างคำถามทั้งหมด</button> <span class="mute">เก็บ 20 คำถามล่าสุด</span></div>':''}</div></section>`};
+const repaint=()=>{if(location.hash==='#ask')render(false)};
+const send=async()=>{const q=draft.trim();if(!q){askErr='พิมพ์คำถามก่อนส่ง';$('#aerr').textContent=askErr;$('#aq').focus();return}
+  if(run||!sample)return;const c=ctxOf(),ctl=new AbortController(),old=S.chat.filter(x=>x.c===(c?.label||'')).slice(-3);askErr='';run={q,a:'',ctl};draft='';repaint();
+  const msg=[...old.flatMap(x=>[{role:'user',content:x.q},{role:'assistant',content:x.a.slice(0,2500)}]),{role:'user',content:`${RULES}\n\n${c?c.body+'\n\n':''}คำถามของผู้เรียน: ${q}`}];
+  const keep=(a,s)=>{a=plain(a).trim();if(!a)return;S.chat.push({at:now(),q,c:c?.label||'',a:a.slice(0,6000),s:(s||[]).filter(x=>/^https?:\/\//.test(x.url)).slice(0,5).map(x=>({url:x.url,title:String(x.title||'').slice(0,150)}))});S.chat=S.chat.slice(-20);save()};
+  try{const o={signal:ctl.signal,cache:false,onText:({text})=>{if(!run)return;run.a=text;const e=$('#live');if(e)e.textContent=plain(text)}};if(web&&useWeb)o.webSearch=true;
+    const x=await sample(msg,o);keep(x.text+(x.truncated?'\n\n(คำตอบยาวเกินจึงถูกตัด ถามต่อว่า “ต่อ” ได้)':''),x.sources)}
+  catch(e){if(ctl.signal.aborted)keep(run.a&&run.a+'\n\n(หยุดก่อนตอบจบ)');else{draft=q;askErr=e?.code==='not_granted'?'ยังไม่ได้อนุญาตให้หน้านี้ถาม Claude กดส่งอีกครั้งแล้วเลือกอนุญาต':e?.code==='rate_limited'?'ถามถี่เกินไปหรือโควตาหมด รอสักครู่แล้วส่งใหม่':'ส่งคำถามไม่สำเร็จ คำถามยังอยู่ในช่อง ลองส่งอีกครั้ง'}}
+  run=null;repaint()};
+const connectAsk=async()=>{try{sample=await window.claude?.use?.('sample')||null;if(sample){try{web=!!(await sample.limits()).webSearch}catch{}}}catch{sample=null}
+  sState=sample?'on':'off';if(document.activeElement?.id==='aq'&&sample){const b=$('#af .pri');b.disabled=false;b.textContent='ส่งคำถาม'}else repaint()};
+
+/* แผนอ่านตามวันสอบ */
+const plan=()=>{const[y,m,d]=S.exam.split('-').map(Number),t=new Date();t.setHours(0,0,0,0);const e=new Date(y,m-1,d),n=Math.round((e-t)/864e5);if(!(n>0))return'<p class="no">เลือกวันสอบที่ยังมาไม่ถึง</p>';
+  const P=n<14?[['อ่านสรุปและฝึกเรื่องคะแนนสูง',.6,'อ่าน “สรุปเน้น” เรียงจากบน ฝึกเงื่อนไข ไวยากรณ์ และกฎหมายวันละ 25 ข้อ'],['จับเวลาและทบทวนข้อผิด',.4,'ทำชุดสอบจริงอย่างน้อย 1 ชุด แล้วทวนข้อที่ผิด']]:[['ปูพื้นฐาน',.35,'ทำชุดที่ 1 วัดระดับ อ่าน “สรุปเน้น” วันละ 1 เรื่อง แล้วฝึกเรื่องนั้น 10 ข้อ'],['แก้จุดอ่อน',.35,'ทำชุดที่ 2–7 แบบฝึกทำ และทบทวนข้อที่ผิดทุก 3 วัน'],['ซ้อมจับเวลา',.22,'ทำชุดที่ 8–10 แบบสอบจริง แล้วกลับไปทำชุดเดิมที่ยังไม่ผ่าน'],['ทบทวนรอบสุดท้าย',.08,'ทวนตัวเลขกฎหมาย ข้อที่ปักธง และนอนให้พอ ไม่เริ่มเรื่องใหม่']];
+  let a=0,c=0;const f=x=>x.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'});
+  return`<p>เหลือ <b>${n} วัน</b>ก่อนสอบ</p><div class="tl">${P.map(([h,w,x],i)=>{c+=w;const b=i===P.length-1?n-1:Math.max(a,Math.round(n*c)-1),q=a;a=Math.min(b+1,n-1);const s=new Date(t);s.setDate(s.getDate()+q);const z=new Date(t);z.setDate(z.getDate()+Math.max(q,b));return`<div><div class="row sp"><h3>${h}</h3><b class="num">${f(s)} – ${f(z)}</b></div>${bar(w*100)}<p>${x}</p></div>`}).join('')}</div>`};
+const TIME=[['ข้าราชการที่ดี',25,20,'จำได้คือตอบได้ เก็บคะแนนก่อน'],['อุปมา เรียงประโยค อ่านไทย',15,25,''],['เงื่อนไขสัญลักษณ์และภาษา',15,30,'ใช้ตารางเดิมตอบหลายข้อ'],['ภาษาอังกฤษ',25,35,'Grammar ก่อน Reading ท้ายสุด'],['อนุกรม ตาราง คณิตศาสตร์',20,50,'ข้อไหนเกิน 3 นาทีให้ปักธงแล้วข้าม'],['ทวนและเก็บข้อที่ข้าม',0,20,'ตอบให้ครบทุกข้อ']];
+
+const DATES=[['สมัคร e-Exam','6–26 ม.ค. 2570',[2027,0,6]],['สมัครสอบแบบกระดาษ','13 ม.ค.–2 ก.พ. 2570',[2027,0,13]],['สอบ e-Exam รอบ 1–5','26–28 มี.ค. 2570',[2027,2,26]],['สอบ e-Exam รอบ 6–10','23–25 เม.ย. 2570',[2027,3,23]],['สอบแบบกระดาษ','25 ก.ค. 2570',[2027,6,25]]];
+V.guide=()=>{const t=new Date();t.setHours(0,0,0,0);return`<section><div class="w"><h1 tabindex="-1">แนวทางสอบ ก.พ. 2570</h1><p>ลงทะเบียนล่วงหน้าได้ถึง 3 ม.ค. 2570 กำหนดการนี้รวบรวมจากข่าว ให้ยึดประกาศที่ <a href="https://job3.ocsc.go.th">job3.ocsc.go.th</a> เป็นหลัก</p>
+  <div class="scroll"><table><tr><th>รายการ</th><th>วันที่</th><th>อีกกี่วัน</th></tr>${DATES.map(([n,d,x])=>{const k=Math.round((new Date(...x)-t)/864e5);return`<tr><td>${n}</td><td>${d}</td><td class="num"><b>${k>0?k+' วัน':'ถึงวันแล้ว'}</b></td></tr>`}).join('')}</table></div>
+  <h2>ต้องถูกอย่างน้อยกี่ข้อ</h2><p>ต้องผ่านแยกทุกวิชา คะแนนรวมสูงแต่ตกวิชาเดียวก็ไม่ผ่าน ตั้งเป้าเผื่อไว้อีกวิชาละ 4–5 ข้อ</p><div class="scroll"><table><tr><th>วิชา</th><th>ป.ตรีหรือต่ำกว่า</th><th>ป.โท</th></tr><tr><td>คิดวิเคราะห์ 50 ข้อ</td><td><b>30 ข้อ</b> (60%)</td><td><b>33 ข้อ</b> (65%)</td></tr><tr><td>ภาษาอังกฤษ 25 ข้อ</td><td><b>13 ข้อ</b> (50%)</td><td><b>13 ข้อ</b> (50%)</td></tr><tr><td>ข้าราชการที่ดี 25 ข้อ</td><td><b>15 ข้อ</b> (60%)</td><td><b>15 ข้อ</b> (60%)</td></tr></table></div>
+  <p class="mute">จำนวน 50/25/25 ข้อ และเวลา 3 ชั่วโมงอิงรูปแบบปีก่อน ๆ ประกาศปี 2570 เท่าที่ค้นได้ไม่ได้ระบุจำนวนข้อและเวลา</p>
+  <h2>แผนอ่านถึงวันสอบของคุณ</h2><div class="row"><label>วันสอบ<input type="date" id="exam" value="${esc(S.exam)}"></label>${[['e-Exam รอบ 1–5','2027-03-26'],['e-Exam รอบ 6–10','2027-04-23'],['แบบกระดาษ','2027-07-25']].map(([n,d])=>`<button data-exam="${d}" aria-pressed="${S.exam===d}" style="align-self:end">${n}</button>`).join('')}</div><div id="plan" class="stackv">${plan()}</div>
+  <h2>แบ่งเวลา 180 นาทีในห้องสอบ</h2><p>ทำส่วนที่ได้คะแนนแน่ก่อน แล้วเก็บโจทย์คำนวณไว้ท้าย ลำดับนี้ใช้ได้เมื่อระบบให้ข้ามข้อได้ อ่านคำชี้แจงหน้าห้องก่อน</p><div class="tl">${TIME.map(([n,q,m,x])=>`<div><div class="row sp"><span>${n}${q?` ${q} ข้อ`:''}</span><b class="num">${m} นาที</b></div>${bar(m*2)}${x?`<p class="mute">${x}</p>`:''}</div>`).join('')}</div>
+  <h2>เทคนิคที่ใช้ได้ทุกวิชา</h2><ul><li>อ่านคำถามก่อนข้อมูล โดยเฉพาะคำว่า “ไม่” “ยกเว้น” “มากที่สุด”</li><li>ตัดตัวเลือกที่ผิดแน่ก่อน เหลือสองข้อแล้วค่อยเทียบ</li><li>ผ่านไป 90 นาทีควรทำได้ราว 55 ข้อ ถ้าช้ากว่านี้ให้ข้ามโจทย์คำนวณยาว</li><li>อย่าเปลี่ยนคำตอบถ้าไม่มีเหตุผลใหม่ชัดเจน</li><li>10 นาทีสุดท้ายตรวจว่าตอบครบ เว้นแต่คำชี้แจงระบุว่าหักคะแนนข้อผิด</li><li>คืนก่อนสอบเตรียมบัตรประชาชน เอกสารสมัคร และเส้นทางตามที่ประกาศกำหนด</li></ul>
+  <h2>กฎหมายใหม่ที่ควรจับตา</h2><p>พ.ร.บ.การอำนวยความสะดวกในการพิจารณาอนุญาตและการให้บริการแก่ประชาชน พ.ศ. 2569 มีรายงานว่ามีผลใช้บังคับ 4 ม.ค. 2570 แทนฉบับปี 2558 ยังไม่ได้ออกเป็นข้อสอบในแอปนี้ ควรอ่านตัวบทเพิ่ม</p>
+  <h2>แหล่งข้อมูลกำหนดการและเกณฑ์</h2><ul>${[['ไทยรัฐ: การสอบ ก.พ. 2570','https://www.thairath.co.th/scoop/interview/2975419'],['ฐานเศรษฐกิจ: กำหนดการสอบ','https://www.thansettakij.com/general-news/676327'],['สอบโอเค: e-Exam 2570','https://www.sob-ok.com/ocsc/news/ocsc-e-exam-2570'],['สอบได้: โครงสร้างข้อสอบภาค ก','https://sobdai.com/articles/what-is-ocsc-general-exam-part-a'],['Thai Local: พ.ร.บ.อำนวยความสะดวก 2569','https://thailocal.org/law/facilitation-2026']].map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join('')}</ul></div></section>`};
+V.none=()=>`<section><div class="w"><h1 tabindex="-1">ไม่มีข้อสอบที่ค้างอยู่</h1><p>ชุดนี้ส่งไปแล้วหรือยังไม่ได้เริ่ม เลือกชุดจากหน้าแรกได้เลย</p><div><button class="pri" data-go="home">เลือกชุดข้อสอบ</button></div></div></section>`;
+
+/* เส้นทางและเหตุการณ์ */
+const go=h=>{if(dlg.open)dlg.close();if(location.hash==='#'+h)render();else location.hash=h};
+let seq=0;
+const render=async(top=true)=>{const me=++seq,h=location.hash.slice(1)||'home',m=h.match(/^(quiz|result)-(.+)$/),v=m?m[1]:V[h]&&h!=='none'?h:'home';
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  mark=0;
+  try{const a=m&&(m[1]==='quiz'?S.act:S.done)[m[2]];if(a)await need(a.ids);if(v==='focus'||v==='ask')await loadF();if(v==='stats'||v==='focus')await Promise.all(SETS.filter(n=>S.last[n]).map(load))}catch{return fail(render)}
+  if(me!==seq)return;app.innerHTML=V[v](m?.[2]);if(v==='quiz')mark=now();
+  if(v==='result'){$('#rf')&&($('#rf').value=revF,$('#rs').value=revS)}
+  if(top){scrollTo(0,0);if(ready)app.querySelector('h1')?.focus({preventScroll:true})}};
+const move=(a,i)=>{if(i<0||i>=a.ids.length)return;tick();a.pz=0;a.pos=i;a.u=now();save();if(dlg.open)dlg.close();render()};
+const answer=(a,o)=>{const i=a.pos,q=Q[a.ids[i]];if(a.mode==='practice'&&a.ans[i]!=='-')return;tick();a.pz=0;
+  a.ans=put(a.ans,i,a.ans[i]===String(o)?'-':String(o));a.u=now();if(a.mode==='practice')setLast(q.id,o===q.a?'1':'0');save();
+  const hadFocus=document.activeElement?.classList.contains('opt');render(false).then(()=>{if(hadFocus)(app.querySelector(`.opt[data-o="${o}"]:not(:disabled)`)||app.querySelector('[data-act=next],[data-act=submit]'))?.focus({preventScroll:true})})};
+const ask=a=>{const left=a.ids.length-answered(a),f=[...a.flag].filter(c=>c==='1').length;
+  box('ส่งข้อสอบ',`<p>${left?`ยังไม่ได้ตอบ ${left} ข้อ ข้อที่เว้นไว้จะไม่ได้คะแนน`:'ตอบครบทุกข้อแล้ว'}${f?` และปักธงไว้ ${f} ข้อ`:''}</p><div class="row"><button class="pri" data-act="finish">ส่งและดูผล</button>${left?'<button data-act="blank">ไปข้อที่ยังไม่ตอบ</button>':''}</div>`)};
+document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j){e.preventDefault();const x=$('#t-'+j.dataset.jump);x.scrollIntoView();x.querySelector('button').focus({preventScroll:true});return}
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset,a=cur(),rk=location.hash.slice(8),done=S.done[rk];
+  if(d.go)return go(d.go);if(d.set)return openSet(+d.set);
+  if(d.start){const n=+d.start,k='set-'+n;return begin(k,'ชุดที่ '+n,ids(n),d.mode,S.hist.some(h=>h.key===k))}
+  if(d.ask||d.askt){cx=d.ask?{q:d.ask,from:location.hash.slice(1)}:{t:d.askt,from:'focus'};askErr='';return go('ask')}
+  if(d.train){const t=F.find(x=>x.id===d.train);return void drill('ฝึก '+t.t,[t.t],'all',10,'practice')}
+  if(d.sug){draft=d.sug;const e=$('#aq');e.value=draft;e.focus();return}
+  if(d.exam){S.exam=d.exam;save();return void render(false)}
+  if(d.at&&a)return move(a,+d.at);if(d.o&&a&&!b.disabled)return answer(a,+d.o);
+  switch(d.act){
+    case'close':dlg.close();break;
+    case'unctx':cx=null;render(false);break;case'stop':run?.ctl.abort();break;
+    case'clearchat':box('ล้างคำถามทั้งหมด','<p>คำถามและคำตอบที่เก็บไว้จะหายถาวร</p><div class="row"><button data-act="clearchat2">ล้างทั้งหมด</button><button class="pri" data-act="close">เก็บไว้</button></div>');break;
+    case'clearchat2':S.chat=[];S.cw=now();save();dlg.close();render(false);break;
+    case'next':move(a,a.pos+1);break;case'prev':move(a,a.pos-1);break;
+    case'flag':a.flag=put(a.flag,a.pos,a.flag[a.pos]==='1'?'0':'1');a.u=now();save();render(false).then(()=>$('[data-act=flag]')?.focus({preventScroll:true}));break;
+    case'pause':if(a?.mode!=='practice')break;tick();a.pz=a.pz?0:1;a.u=now();save();render(false).then(()=>$('[data-act=pause]')?.focus({preventScroll:true}));break;
+    case'palette':box('ผังข้อ',palette(a));break;case'submit':ask(a);break;case'finish':tick();if(cur())finish(a.key);break;
+    case'blank':move(a,a.ans.indexOf('-'));break;
+    case'again':if(rk.startsWith('set-'))openSet(+rk.slice(4));else begin(rk,done.title,done.ids,done.mode,true);break;
+    case'redo':begin('drill','ข้อที่ผิด',done.ids.filter((id,i)=>+done.ans[i]!==Q[id].a),'practice',true);break;
+    case'wrong':drill('ทบทวนข้อที่ผิด',[],'0',25,'practice');break;
+    case'wipe':box('ล้างสถิติทั้งหมด','<p>ประวัติ คะแนน และข้อสอบที่ค้างอยู่จะหายถาวร</p><div class="row"><button data-act="wipe2">ล้างทั้งหมด</button><button class="pri" data-act="close">เก็บไว้</button></div>');break;
+    case'wipe2':S={...empty(),deg:S.deg,exam:S.exam,chat:S.chat,cw:S.cw,wipe:now()};save();go('home')}});
+document.addEventListener('change',e=>{const i=e.target.id;if(i==='aw')useWeb=e.target.checked;if(i==='exam'&&/^\d{4}-\d\d-\d\d$/.test(e.target.value)){S.exam=e.target.value;save();$('#plan').innerHTML=plan()}
+  if(i==='deg'){S.deg=e.target.value;save();render(false).then(()=>$('#deg')?.focus({preventScroll:true}))}
+  if(i==='rf'||i==='rs'){revF=$('#rf').value;revS=$('#rs').value;$('#rev').innerHTML=review(S.done[location.hash.slice(8)]);$('#rf').value=revF;$('#rs').value=revS;$('#'+i).focus({preventScroll:true})}});
+document.addEventListener('input',e=>{if(e.target.id==='aq')draft=e.target.value});
+document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='af')return send();const t=[...document.querySelectorAll('[name=t]:checked')].map(x=>x.value);
+  if(!await drill(t.length===1?t[0]:t.length?'ฝึก '+t.length+' เรื่อง':'สุ่มทุกเรื่อง',t,$('#dsrc').value,+$('#dn').value,$('#dm').value))$('#dmsg').textContent='ไม่มีข้อที่ตรงเงื่อนไข ลองเลือกเรื่องอื่นหรือเปลี่ยนเป็น “ทุกข้อ”'});
+document.addEventListener('keydown',e=>{const a=cur();if(!a||dlg.open||e.ctrlKey||e.metaKey||e.altKey||/SELECT|INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(/^[1-4]$/.test(e.key))answer(a,+a.ord[a.pos][e.key-1]);else if(e.key==='ArrowRight')move(a,a.pos+1);else if(e.key==='ArrowLeft')move(a,a.pos-1)});
+addEventListener('hashchange',()=>{if(dlg.open)dlg.close();render()});
+const start=async d=>{let l=null;try{l=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}
+  S=merge(merge(empty(),l),clean(d?.S))||empty();draft=d?.draft||'';cx=d?.cx||null;if(cx?.q)await need([cx.q]).catch(()=>{});await render();ready=true;connect();connectAsk()};
+window.claude?.hot?.snapshot?.(()=>({S,draft,cx}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script></body></html>

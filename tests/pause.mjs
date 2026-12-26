@@ -1,0 +1,12 @@
+import {createRequire} from 'module';const {chromium}=createRequire(import.meta.url)('playwright');import http from 'http';import fs from 'fs';
+const srv=http.createServer((q,r)=>{try{const f='docs'+(q.url==='/'?'/index.html':q.url);r.setHeader('content-type',f.endsWith('html')?'text/html':'application/json');r.end(fs.readFileSync(f))}catch{r.statusCode=404;r.end()}}).listen(8126);
+const b=await chromium.launch(),errs=[],T=(n,c)=>console.log(c?'ok  ':'FAIL',n),p=await b.newPage({viewport:{width:360,height:780}});p.setDefaultTimeout(6000);p.on('pageerror',e=>errs.push(e.message));
+const t=()=>p.textContent('#time'),w=ms=>p.waitForTimeout(ms);
+await p.goto('http://localhost:8126/');await p.click('.set[data-set="1"]');await p.click('[data-mode=practice]');await p.waitForSelector('.top');await w(2200);T('runs',await t()!=='0:00:00');
+await p.click('.opt');await p.waitForSelector('.exp');await p.click('[data-act=pause]');await p.waitForSelector('.pz');const a=await t();await w(2500);T('paused',await t()===a);
+T('fits 360, one line',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('.top').offsetHeight<70));await p.screenshot({path:(process.env.TMPDIR||'/tmp')+'/pause.png'});
+await p.reload();await p.waitForSelector('.pz');await w(1500);T('stays paused after reload',await t()===a);
+await p.click('[data-act=pause]');await p.waitForFunction(()=>!document.querySelector('.pz'));await w(2300);const c=await t();T('resumes without jump',c>a&&c<='0:00:10');
+await p.click('[data-act=pause]');await p.waitForSelector('.pz');await p.click('[data-act=next]');await p.waitForFunction(()=>document.querySelector('.top').textContent.includes(' 2/100'));T('next resumes',await p.locator('.pz').count()===0);
+await p.goto('http://localhost:8126/#home');await p.click('.set[data-set="2"]');await p.click('[data-mode=exam]');await p.waitForSelector('.top');T('no pause in exam',await p.locator('[data-act=pause]').count()===0);
+console.log('errors',errs);await b.close();srv.close();

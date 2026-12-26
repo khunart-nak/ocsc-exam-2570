@@ -1,0 +1,2 @@
+import fs from 'fs';const s=process.argv.slice(3).flatMap(i=>JSON.parse(fs.readFileSync(`docs/set${i}.json`)));let last='';
+for(const x of s.filter(x=>new RegExp(process.argv[2]).test(x.t))){if(x.ctx&&x.ctx!==last)console.log('##',last=x.ctx);if(x.tb&&x.tb.c!==last){last=x.tb.c;console.log(JSON.stringify(x.tb))}console.log(x.id,x.q.replace(/\n/g,' / '),'=>',x.o[0].startsWith('ข้อสรุป')?x.a:x.o.map((o,i)=>(i==x.a?'*':'')+o).join(' | '),'::',x.e.replace(/\n/g,' / '))}

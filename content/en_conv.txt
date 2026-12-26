@@ -1,0 +1,50 @@
+A: Good morning. How may I help you?\nB: ______|I'd like to renew my passport.|I'm fine, thank you.|You're welcome.|See you later.|เจ้าหน้าที่ถามว่าให้ช่วยอะไร ต้องตอบเป็นความต้องการ
+A: Would you mind if I sat here?\nB: ______|Not at all. Go ahead.|Yes, please do.|I don't like it here.|You're right.|Would you mind... ถ้าอนุญาตต้องตอบเชิงปฏิเสธ “ไม่รังเกียจ”: Not at all
+A: Thank you very much for your help.\nB: ______|Don't mention it.|Never again.|Yes, I am.|Same to you.|Don't mention it = ด้วยความยินดี
+A: May I speak to Mr. Somsak, please?\nB: ______ He'll be right with you.|Hold the line, please.|He is not in today.|You have the wrong number.|I'm not free now.|เขากำลังจะมารับสาย จึงให้ถือสายรอ: Hold the line
+A: I failed the driving test again.\nB: ______|Don't give up. You'll do better next time.|Congratulations!|That's great news.|It's my pleasure.|ข่าวร้ายต้องตอบด้วยการให้กำลังใจ
+A: How often does the shuttle bus run?\nB: ______|Every fifteen minutes.|For two hours.|By the main gate.|It's very fast.|How often ถามความถี่
+A: How long does it take to get to the city hall?\nB: ______|About twenty minutes by taxi.|Twice a week.|It's 5 kilometers wide.|At nine o'clock.|How long does it take ถามระยะเวลา
+A: I'm sorry I'm late.\nB: ______ We've just started.|That's all right.|You're welcome.|No, thank you.|So am I.|ตอบรับคำขอโทษ: That's all right
+A: ______\nB: Go straight and turn left at the traffic light.|Could you tell me the way to the post office?|What time does the post office open?|How much is a stamp?|Is the post office closed?|คำตอบเป็นการบอกทาง คำถามจึงถามทาง
+A: Could I leave a message?\nB: ______ Let me get a pen.|Certainly.|No, he left it.|I'm the message.|Never mind him.|รับฝากข้อความ จึงตอบตกลง: Certainly
+A: What does your brother do?\nB: ______|He's an accountant.|He's reading a book.|He's very kind.|He does it well.|What does ... do? ถามอาชีพ
+A: How do you do? I'm Anna Lee.\nB: ______ I'm Preecha.|How do you do?|I do very well.|I'm doing a report.|Not so bad.|ทักทายเป็นทางการครั้งแรก ตอบด้วย How do you do?
+A: Shall we have lunch together tomorrow?\nB: ______ What time?|That sounds great.|I had lunch already.|It was delicious.|No, I can't.|ถามเวลาต่อ แสดงว่าตอบรับคำชวน
+A: I have an interview this afternoon.\nB: ______|Good luck!|Good night!|Bless you!|Well done!|ให้พรก่อนสัมภาษณ์: Good luck ส่วน Well done ใช้หลังทำสำเร็จ
+A: I've just been promoted!\nB: ______|Congratulations! You deserve it.|I'm sorry to hear that.|Take it easy.|Never mind.|ข่าวดีต้องแสดงความยินดี
+A: What's the weather like in Chiang Rai?\nB: ______|It's cool and foggy.|I like it very much.|It's in the north.|Yes, it likes rain.|What's ... like? ถามลักษณะสภาพอากาศ
+A: Do you have this shirt in a larger size?\nB: ______|Let me check for you.|It's 500 baht.|Cash or card?|It is on sale.|ลูกค้าถามหาไซซ์ พนักงานจึงขอตรวจดูให้
+A: How would you like to pay?\nB: ______|By credit card, please.|I'd like it very much.|It is too expensive.|With my friend.|ถามวิธีชำระเงิน
+A: Excuse me, is this seat taken?\nB: ______ You can have it.|No, it isn't.|Yes, it is.|I took it.|I don't sit.|ให้นั่งได้ แสดงว่าที่ว่าง: No, it isn't
+A: I don't think the new schedule will work.\nB: ______ It's too tight.|I agree with you.|I'm afraid not true.|I disagree.|That's a pity for you.|ให้เหตุผลสนับสนุน A จึงเห็นด้วย
+A: Can you give me a hand with these boxes?\nB: ______ Where should I put them?|Sure.|My hands are clean.|I have two hands.|No, I can't.|give a hand = ช่วย และถามต่อว่าวางที่ไหน แสดงว่ายินดีช่วย
+A: What's the matter? You look pale.\nB: ______|I have a terrible headache.|I look at the wall.|It doesn't matter.|I'm looking for it.|What's the matter? ถามว่าเป็นอะไร
+A: I've got a bad cold.\nB: ______|You should get some rest.|That sounds fun.|Put on your ice.|I hope so.|ให้คำแนะนำผู้ป่วย
+A: Which documents do I need to bring?\nB: ______|Your ID card and a copy of your house registration.|You can bring it on Monday.|The office is on the second floor.|You need to hurry.|ถามว่าเอกสารใด จึงตอบเป็นรายการเอกสาร
+A: Is it all right to take photos in this museum?\nB: ______ It's against the rules.|I'm afraid not.|Of course.|Go ahead.|Why not?|มีกฎห้าม จึงปฏิเสธอย่างสุภาพ: I'm afraid not
+A: ______\nB: It's half past ten.|Do you have the time?|Do you have time to talk?|How long have you been here?|What day is it?|Do you have the time? = กี่โมงแล้ว ส่วน Do you have time? = ว่างไหม
+A: Would you like some more coffee?\nB: ______ I've had enough.|No, thanks.|Yes, please.|I like coffee.|Here you are.|ดื่มพอแล้ว จึงปฏิเสธสุภาพ
+A: I'd like to make an appointment with Dr. Napa.\nB: ______|When would be convenient for you?|She is a doctor.|I'd like that too.|You're very appointed.|นัดหมายต้องถามวันเวลาที่สะดวก
+A: I'm calling about the job advertisement.\nB: ______|Which position are you interested in?|I'm calling too.|The advertisement is colorful.|I don't have a job.|โทรถามเรื่องงาน ผู้รับสายจึงถามตำแหน่งที่สนใจ
+A: Can I get a refund for this item?\nB: ______|Do you have the receipt with you?|Would you like dessert?|It suits you.|What size are you?|ขอคืนเงินต้องแสดงใบเสร็จ
+A: The air conditioner in my room isn't working.\nB: ______|I'll send someone up to fix it right away.|You should work harder.|The room is on the fifth floor.|It costs 1,200 baht a night.|แจ้งปัญหา พนักงานโรงแรมจึงจัดช่างให้
+A: Are you ready to order?\nB: ______|Yes, I'll have the grilled fish.|Yes, I'm in order.|No, I ordered him.|It's ready on time.|บริกรถามรับออเดอร์
+A: I can't find my wallet!\nB: Calm down. ______|When did you last see it?|How much did it weigh?|Congratulations.|I bought a new one.|ช่วยนึกว่าเห็นครั้งสุดท้ายเมื่อใด
+A: My grandmother passed away last night.\nB: ______|Please accept my condolences.|Good for you.|Many happy returns.|Where did she pass?|แสดงความเสียใจต่อการเสียชีวิต
+A: Do you think it will rain this evening?\nB: ______ I didn't bring an umbrella.|I hope not.|I hope so.|I think so happily.|Yes, please.|ไม่มีร่มจึงหวังว่าฝนจะไม่ตก: I hope not
+A: I'm not really into football.\nB: ______ I prefer swimming.|Neither am I.|So am I.|Me too, I love it.|So do I.|เห็นด้วยกับประโยคปฏิเสธ (I'm not) ใช้ Neither am I
+A: Could you speak more slowly, please?\nB: ______ I'll repeat that.|I'm sorry.|You speak well.|No problem with you.|Hurry up.|ขอโทษแล้วพูดซ้ำ
+A: What floor is the personnel division on?\nB: ______|It's on the fourth floor.|It's four o'clock.|It has four people.|Take the stairs down the road.|ถามชั้น ตอบชั้น
+A: How was your trip to Phuket?\nB: ______|Fantastic! The beaches were beautiful.|By plane.|For three days.|With my family.|How was ถามว่าเป็นอย่างไร
+A: May I see your ticket, please?\nB: ______|Here you are.|Here is it.|There you go away.|I see it.|ยื่นของให้ใช้ Here you are
+A: I'm afraid the director is in a meeting.\nB: ______|Could you ask him to call me back?|Is the meeting room afraid?|I'm not afraid.|Thank you for the meeting.|ผู้อำนวยการไม่ว่าง จึงขอให้โทรกลับ
+A: Why don't we take the train instead?\nB: ______ It's cheaper.|Good idea.|Because it is late.|I don't know why.|It was a long train.|Why don't we...? เป็นการเสนอแนะ
+A: Do you mind working late tonight?\nB: ______ I have no plans anyway.|No, I don't mind.|Yes, I do.|I'm late.|Not tonight.|ไม่มีแผนอื่น จึงไม่ขัดข้อง
+A: Have a nice weekend!\nB: ______|Thanks. You too.|It was nice.|I have one.|Yes, I have.|ตอบคำอวยพรด้วย You too
+A: ______\nB: He's tall and thin, with short black hair.|What does your boss look like?|What does your boss like?|How is your boss?|What is your boss doing?|look like ถามรูปร่างหน้าตา ส่วน like ถามความชอบ
+A: Sorry, I think you have the wrong number.\nB: ______|Oh, I'm sorry to have bothered you.|My number is wrong too.|Please hold on.|What number is right?|โทรผิดจึงขอโทษที่รบกวน
+A: Is there an ATM near here?\nB: ______|Yes, there's one next to the pharmacy.|Yes, I have some money.|No, it's an ATM.|It is a good bank.|ถามหาตู้ ATM ใกล้ ๆ ตอบตำแหน่ง
+A: I accidentally broke your mug.\nB: ______ It was an old one.|Don't worry about it.|That's very kind of you.|You're welcome.|I'd love to.|ให้อภัยเมื่ออีกฝ่ายทำของแตก
+A: What do you think of the new proposal?\nB: ______|It has some good points, but it's costly.|I think of my family.|I proposed last year.|Yes, I do.|ถามความเห็นต่อข้อเสนอ
+A: Did you hear that the seminar was canceled?\nB: ______ I was looking forward to it.|What a pity!|What a relief!|Well done!|That's wonderful!|ตั้งตารอแต่ถูกยกเลิก จึงเสียดาย
