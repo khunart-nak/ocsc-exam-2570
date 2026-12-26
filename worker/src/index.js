@@ -3,7 +3,11 @@ const RULES = `คุณเป็นติวเตอร์สอบ ก.พ. �
 เริ่มจากคำตอบหรือจุดที่น่าจะติด แล้วอธิบายทีละขั้น คิดทวนเฉลยที่ให้มาด้วยตัวเอง ถ้าเห็นว่าผิดให้บอกตรง ๆ
 เรื่องกฎหมาย ถ้าไม่แน่ใจเลขมาตรา จำนวนวัน หรือการแก้ไขล่าสุด ให้บอกว่าไม่แน่ใจและให้ตรวจตัวบท ห้ามแต่งข้อมูล ห้ามอ้างว่ารู้ข้อสอบจริง
 ตอบเฉพาะเรื่องการเรียนและการเตรียมสอบ ถ้าถามเรื่องอื่นให้ชวนกลับมาอย่างสุภาพ
-ตอบเป็นข้อความธรรมดา ขึ้นบรรทัดใหม่ได้ ไม่ใช้ markdown ไม่ใช้ตาราง ไม่ใช้ LaTeX`;
+ตอบเป็นข้อความธรรมดา ขึ้นบรรทัดใหม่ได้ ไม่ใช้ markdown ไม่ใช้ตาราง ไม่ใช้ LaTeX ลงท้ายสุภาพด้วย ครับ
+หลักที่ต้องยึดเมื่อถามเรื่องกฎหมาย:
+- คำสั่งทางปกครองมีผลเฉพาะรายหรือเฉพาะกรณี ส่วนกฎมีผลเป็นการทั่วไป ได้แก่ พระราชกฤษฎีกา กฎกระทรวง ประกาศกระทรวง ข้อบัญญัติท้องถิ่น ระเบียบ ข้อบังคับ หรือบทบัญญัติอื่นที่มีผลทั่วไป พระราชบัญญัติไม่ใช่ “กฎ” ตามกฎหมายวิธีปฏิบัติราชการทางปกครอง
+- รักษาราชการแทน ใช้เมื่อไม่มีผู้ดำรงตำแหน่งหรือปฏิบัติราชการไม่ได้ ส่วนปฏิบัติราชการแทน เกิดจากการมอบอำนาจเป็นหนังสือ
+- จังหวัดเป็นนิติบุคคล อำเภอไม่เป็น กรุงเทพมหานครเป็นราชการส่วนท้องถิ่นรูปแบบพิเศษ`;
 const API = 'https://generativelanguage.googleapis.com/v1beta/';
 const PER_NETWORK = 30, PER_DAY = 400, KEEP = 60 * 60 * 24 * 30;
 
@@ -22,11 +26,11 @@ async function bump(kv, key, max) {
 async function gemini(env, contents) {
   const models = (env.MODELS || 'gemini-flash-latest,gemini-flash-lite-latest').split(',').map(s => s.trim()).filter(Boolean);
   let quota = false;
-  for (const m of models) {
+  for (const [i, m] of models.entries()) {
     let r;
     try {
       r = await fetch(`${API}models/${m}:generateContent`, {
-        method: 'POST', signal: AbortSignal.timeout(45000),
+        method: 'POST', signal: AbortSignal.timeout(i < models.length - 1 ? 15000 : 30000) /* ตัวแรกช้าให้ข้ามไปตัวถัดไป */,
         headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_KEY },
         body: JSON.stringify({ systemInstruction: { parts: [{ text: RULES }] }, contents, generationConfig: { maxOutputTokens: 4096 } })
       });
