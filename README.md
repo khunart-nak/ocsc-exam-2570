@@ -22,7 +22,7 @@ npx serve docs
 
 เปิดเป็นเว็บด้วย GitHub Pages: Settings → Pages → Deploy from a branch → `main` และ `/docs`
 
-เมื่อเปิดนอก claude.ai ความคืบหน้าจะเก็บในเบราว์เซอร์เครื่องนั้น และช่องถาม Claude จะใช้ไม่ได้
+เมื่อเปิดนอก claude.ai ความคืบหน้าจะเก็บในเบราว์เซอร์เครื่องนั้น และช่องถามจะแสดงเมื่อตั้งค่าตัวกลาง Gemini แล้ว ดู [worker/README.md](worker/README.md)
 
 ## โครงสร้าง
 
@@ -33,6 +33,7 @@ npx serve docs
 | `gen.mjs` | สร้างโจทย์คำนวณและเงื่อนไข |
 | `build.mjs` | รวมและตรวจข้อสอบ แล้วเขียนลง `docs/` |
 | `focus.mjs` | เนื้อหาสรุปหัวข้อที่ต้องเน้น |
+| `worker/` | ตัวกลางของช่องถาม Gemini (Cloudflare Workers) |
 | `tests/` | ทดสอบหน้าเว็บด้วย Playwright |
 
 ```bash

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <title>สนามซ้อม ก.พ. 2570</title>
-<meta name="claude:search" content="Thai civil service exam (ก.พ. ภาค ก) practice app for 2570. Ten mock exams of 100 different questions each, with answers and worked explanations. A person takes a set in practice or timed mode, drills by topic, repeats missed questions and sees scores against the pass marks. It also has a key-point summary of 18 topics, a dated study plan and a box to ask Claude about anything unclear. It looks like a pink OMR answer sheet. Also called แนวข้อสอบ ก.พ., quiz or test simulator.">
+<meta name="claude:search" content="Thai civil service exam (ก.พ. ภาค ก) practice app for 2570. Ten mock exams of 100 different questions each, with answers and worked explanations. A person takes a set in practice or timed mode, drills by topic, repeats missed questions and sees scores against the pass marks. It also has a key-point summary of 18 topics, a dated study plan and a box to ask an AI tutor about anything unclear. It looks like a pink OMR answer sheet. Also called แนวข้อสอบ ก.พ., quiz or test simulator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@600;700&family=Sarabun:wght@400;600;700&display=swap">
 <style>
@@ -65,6 +65,8 @@ ul{margin:0;padding-inline-start:22px;display:grid;gap:8px;max-width:72ch}
 .topic{border-top:1.5px solid var(--line);padding-top:20px;display:grid;gap:14px;scroll-margin-top:12px}.topic h4{margin:0 0 6px;font-size:16px;color:var(--rose)}
 .cols{display:grid;gap:18px 32px}ol{margin:0;padding-inline-start:24px;display:grid;gap:6px}.topic ul{gap:6px}
 textarea,input[type=date]{font:16px/1.5 Sarabun,Thonburi,Tahoma,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}textarea{width:100%;min-height:104px;resize:vertical}
+.help{border-color:var(--rose);color:var(--rose);min-height:52px;font-size:18px}.askbox{font-size:19px;gap:14px}.askbox .ans{font-size:20px;line-height:1.75}.askbox .sug button{width:100%;min-height:56px;font-size:19px;text-align:start}.askbox .pri{min-height:56px;font-size:20px;padding-inline:26px}.askbox textarea{font-size:19px}.askbox label{font-size:18px}
+dialog>.stackv>.row:first-child{position:sticky;top:-20px;background:var(--bg);margin-top:-20px;padding-block:14px 8px;z-index:1}dialog .qa{scroll-margin-top:60px}
 .qa{border-top:1.5px solid var(--line);padding-top:16px;display:grid;gap:10px}.ans{white-space:pre-line;max-width:72ch;overflow-wrap:anywhere}
 .tl{display:grid;gap:12px}.tl .row{margin-bottom:4px}
 @media(min-width:760px){.cols{grid-template-columns:1.35fr 1fr}}
@@ -77,6 +79,8 @@ textarea,input[type=date]{font:16px/1.5 Sarabun,Thonburi,Tahoma,sans-serif;color
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <script>
 {
+/* ที่อยู่ตัวกลางช่องถาม Gemini เช่น https://ocsc-ask.ชื่อ.workers.dev (ดู worker/README.md) เว้นว่างไว้ = ปิดช่องถามนอก claude.ai */
+const AI=window.OCSC_AI||'',hasAsk=!!(window.claude||AI);
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg'),L=['ก','ข','ค','ง'];
 const SUB={an:{n:'คิดวิเคราะห์',f:'ความสามารถในการคิดวิเคราะห์',q:50},en:{n:'ภาษาอังกฤษ',f:'ภาษาอังกฤษ',q:25},gv:{n:'ข้าราชการที่ดี',f:'ความรู้และลักษณะการเป็นข้าราชการที่ดี',q:25}};
 const TOP={an:['อนุกรม','คณิตศาสตร์ทั่วไป','ข้อมูลตาราง','เงื่อนไขสัญลักษณ์','เงื่อนไขภาษา','อุปมาอุปไมย','เรียงประโยค','อ่านและสรุปความ'],en:['Conversation','Vocabulary','Grammar','Reading'],gv:['ระเบียบบริหารราชการแผ่นดิน','บริหารกิจการบ้านเมืองที่ดี','วิธีปฏิบัติราชการทางปกครอง','ความผิดต่อตำแหน่งหน้าที่','ความรับผิดทางละเมิด','มาตรฐานทางจริยธรรม']};
@@ -167,7 +171,7 @@ const nWrong=()=>Object.values(S.last).join('').split('0').length-1;
 const data=q=>(q.ctx?`<div class="ctx">${txt(q.ctx)}</div>`:'')+(q.tb?`<div class="scroll"><table class="dt"><caption>${esc(q.tb.c)}</caption><tr>${q.tb.h.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr>${q.tb.r.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`:'');
 const options=(q,a,i,open)=>`<div class="opts" role="group" aria-label="ตัวเลือก">${[...a.ord[i]].map((o,k)=>{o=+o;const me=a.ans[i]===String(o),r=open&&o===q.a,x=open&&me&&!r;
   return`<button class="opt ${me?'sel':''} ${r?'r':''} ${x?'x':''}" data-o="${o}" aria-pressed="${me}" ${open?'disabled':''}><span class="b">${L[k]}</span><span>${txt(q.o[o])}</span>${r?'<span class="tag ok">✓ เฉลย</span>':x?'<span class="tag no">✕ ที่ตอบ</span>':'<span></span>'}</button>`}).join('')}</div>`;
-const explain=q=>`<div class="exp"><h3>วิธีคิด</h3>${txt(q.e)}</div><div><button data-ask="${q.id}">ไม่เข้าใจข้อนี้ ถามต่อ</button></div>`;
+const explain=q=>`<div class="exp"><h3>วิธีคิด</h3>${txt(q.e)}</div>${hasAsk?`<div><button class="help" data-ask="${q.id}">ไม่เข้าใจข้อนี้ กดถามได้เลย</button></div>`:''}`;
 
 /* หน้าต่าง */
 const box=(title,body)=>{dlg.innerHTML=`<div class="stackv"><div class="row sp"><h2 id="dt">${title}</h2><button data-act="close" aria-label="ปิด">ปิด</button></div>${body}</div>`;if(!dlg.open)dlg.showModal()};
@@ -186,7 +190,7 @@ V.home=()=>{const acts=Object.values(S.act).sort((a,b)=>b.u-a.u),a=acts[0],next=
   <div class="row">${a?`<button class="pri" data-go="quiz-${a.key}">ทำต่อ ${esc(a.title)} ข้อ ${a.pos+1}</button>`:`<button class="pri" data-set="${next}">เริ่มทำชุดที่ ${next}</button>`}${w?`<button data-act="wrong">ทบทวนข้อที่ผิด ${w} ข้อ</button>`:''}</div>
   <p class="mute">${done?`ทำจบแล้ว ${done} จาก 10 ชุด`:'ชุดที่ 1 เหมาะกับการวัดพื้นฐานก่อนเริ่มอ่าน'}</p></div>
   <div class="sheet" role="img" aria-label="กระดาษคำตอบ ตอบแล้ว ${show?answered(show):0} ข้อ"><div class="row sp"><span>กระดาษคำตอบ ${a?esc(a.title):'ชุดที่ '+next}</span><span class="num">${show?answered(show):0}/${show?show.ids.length:100}</span></div>${sheetSvg(shown(show))}</div></div></div>
-  <section style="padding-bottom:0"><div class="w"><div class="row"><button data-go="focus">อ่านสรุปหัวข้อที่ต้องเน้น</button><button data-go="guide">ดูแนวทางสอบและแผนอ่าน</button><button data-go="ask">ถามเรื่องที่ไม่เข้าใจ</button></div></div></section><section><div class="w"><h2>เลือกชุดข้อสอบ</h2><p>ทุกชุดมีคิดวิเคราะห์ 50 ข้อ ภาษาอังกฤษ 25 ข้อ และความรู้การเป็นข้าราชการที่ดี 25 ข้อ</p>
+  <section style="padding-bottom:0"><div class="w"><div class="row"><button data-go="focus">อ่านสรุปหัวข้อที่ต้องเน้น</button><button data-go="guide">ดูแนวทางสอบและแผนอ่าน</button>${hasAsk?'<button data-go="ask">ถามเรื่องที่ไม่เข้าใจ</button>':''}</div></div></section><section><div class="w"><h2>เลือกชุดข้อสอบ</h2><p>ทุกชุดมีคิดวิเคราะห์ 50 ข้อ ภาษาอังกฤษ 25 ข้อ และความรู้การเป็นข้าราชการที่ดี 25 ข้อ</p>
   <div class="sets">${SETS.map(n=>{const k='set-'+n,A=S.act[k],h=S.hist.filter(x=>x.key===k),b=h.at(-1),l=S.last[n]||'';
     return`<button class="set" data-set="${n}"><span class="row sp"><b>ชุดที่ ${n}</b>${b?`<span class="tag ${passed(b)?'ok':'no'}">${passed(b)?'✓ ผ่านเกณฑ์':'ยังไม่ผ่านเกณฑ์'}</span>`:''}</span><span class="strip" aria-hidden="true">${Array.from({length:100},(_,i)=>`<i class="${l[i]==='1'?'r':l[i]==='0'?'x':A&&A.ans[i]!=='-'?'d':''}"></i>`).join('')}</span><span class="mute">${A?`ค้างอยู่ข้อ ${A.pos+1} ตอบแล้ว ${answered(A)} ข้อ`:b?`ล่าสุด ${total(b)[0]*2} จาก 200 คะแนน ทำแล้ว ${h.length} รอบ`:'ยังไม่ได้ทำ'}</span></button>`}).join('')}</div></div></section>`};
 
@@ -241,7 +245,7 @@ V.focus=()=>{const all=byTopic(),low=t=>all[t.t]&&all[t.t][1]>=5&&pc(all[t.t])<p
   ${Object.keys(SUB).map(k=>`<section style="padding-bottom:6px"><div class="w"><h2>${SUB[k].f}</h2>${k==='gv'?'<p class="mute">เลขมาตราและจำนวนวันยังไม่ได้เทียบกับตัวบทครบทุกข้อ ตรวจก่อนท่องได้ที่ตัวบท: '+LAW.map(([n,u])=>`<a href="${u}">${n}</a>`).join(', ')+'</p>':''}
   ${F.filter(t=>t.s===k).map(t=>{const v=all[t.t];return`<article class="topic" id="t-${t.id}"><div><h3>${t.t} <span class="mute">${t.n} ข้อ ${t.n*2} คะแนน${v?` คุณทำได้ ${pc(v)}%`:''}</span></h3><p>${esc(t.lead)}</p></div>
   <div class="cols"><div><h4>ต้องจำ</h4><ul>${li(t.must)}</ul></div><div class="stackv" style="align-content:start"><div><h4>วิธีทำ</h4><ol>${li(t.how)}</ol></div><div><h4>จุดที่มักพลาด</h4><ul>${li(t.trap)}</ul></div></div></div>
-  <div class="row"><button data-train="${t.id}">ฝึกเรื่องนี้ 10 ข้อ</button><button data-askt="${t.id}">ถามเรื่องนี้</button></div></article>`}).join('')}</div></section>`).join('')}`};
+  <div class="row"><button data-train="${t.id}">ฝึกเรื่องนี้ 10 ข้อ</button>${hasAsk?`<button data-askt="${t.id}">ถามเรื่องนี้</button>`:''}</div></article>`}).join('')}</div></section>`).join('')}`};
 
 /* ช่องถาม */
 let sample=null,sState='wait',web=false,useWeb=false,cx=null,draft='',run=null,askErr='';
@@ -251,28 +255,37 @@ const RULES='คุณเป็นติวเตอร์สอบ ก.พ. ภ
 const plain=s=>s.replace(/\*\*|^#+ /gm,'');
 const SUGG=['อธิบายใหม่แบบง่ายกว่านี้','ขอตัวอย่างอีกข้อพร้อมวิธีทำ','ทำไมตัวเลือกอื่นถึงผิด'],SUG0=['เงื่อนไขสัญลักษณ์ “ไม่แน่ชัด” ดูอย่างไร','คำสั่งทางปกครองต่างจากกฎอย่างไร','ควรเริ่มอ่านวิชาไหนก่อน'];
 const src=a=>a?.length?`<div class="mute">แหล่งที่พบ<ul>${a.map(x=>`<li><a href="${esc(x.url)}">${esc(x.title||x.url)}</a></li>`).join('')}</ul></div>`:'';
-V.ask=()=>{const c=ctxOf();return`<section><div class="w"><h1 tabindex="-1">ถามเรื่องที่ไม่เข้าใจ</h1><p>พิมพ์ถามได้ทั้งโจทย์ เนื้อหา และการเตรียมสอบ Claude จะอธิบายให้ คำตอบอาจผิดได้ เรื่องกฎหมายควรตรวจตัวบทอีกครั้ง</p>
-  ${sState==='off'?'<p class="no" role="status">ช่องถามใช้ได้เมื่อเปิดหน้านี้ใน claude.ai และลงชื่อเข้าใช้ ตอนนี้ยังเชื่อมต่อไม่ได้</p>':`
-  ${c?`<div class="ctx row sp"><span>กำลังถามเกี่ยวกับ <b>${esc(c.label)}</b></span><span class="row">${cx.from?`<button data-go="${esc(cx.from)}">กลับไปที่เดิม</button>`:''}<button data-act="unctx">ถามเรื่องอื่น</button></span></div>`:''}
-  <form id="af" class="stackv" style="gap:12px"><label>คำถามของคุณ<textarea id="aq" maxlength="1500" placeholder="เช่น ข้อนี้ทำไมต้องหารด้วยปีเดิม">${esc(draft)}</textarea></label>
-  <div class="row">${(cx?.q?SUGG:c?[...SUGG.slice(0,2),'มีเทคนิคจำให้แม่นไหม']:SUG0).map(x=>`<button type="button" data-sug="${x}">${x}</button>`).join('')}</div>
+const qa=x=>`<article class="qa"><h3>${esc(x.q)}</h3><div class="ans">${esc(x.a)}</div>${src(x.s)}</article>`;
+const live=()=>run?`<article class="qa" id="liveq"><h3>${esc(run.q)}</h3><div class="ans" id="live" aria-live="polite">${esc(plain(run.a)||'กำลังคิดคำตอบ รอสักครู่')}</div></article>`:'';
+const askForm=c=>sState==='off'?'<p class="no" role="status">ช่องถามยังเชื่อมต่อไม่ได้ ลองเปิดหน้านี้ใหม่อีกครั้ง</p>':`<form id="af" class="stackv" style="gap:12px">
+  <div class="sug row">${(cx?.q?SUGG:c?[...SUGG.slice(0,2),'มีเทคนิคจำให้แม่นไหม']:SUG0).map(x=>`<button type="button" data-sug="${x}" ${run||sState==='wait'?'disabled':''}>${x}</button>`).join('')}</div>
+  <label>หรือพิมพ์คำถามเอง<textarea id="aq" maxlength="1000" placeholder="เช่น ข้อนี้ทำไมต้องหารด้วยปีเดิม">${esc(draft)}</textarea></label>
   ${web?`<label class="chk" style="justify-self:start"><input type="checkbox" id="aw" ${useWeb?'checked':''}>ค้นเว็บช่วยยืนยัน เหมาะกับกฎหมายและกำหนดการ ใช้เวลานานขึ้น</label>`:''}
-  <div class="row"><button class="pri" ${run||sState==='wait'?'disabled':''}>${sState==='wait'?'กำลังเชื่อมต่อ':'ส่งคำถาม'}</button>${run?'<button type="button" data-act="stop">หยุดตอบ</button>':''}<span class="mute">ใช้โควตาบัญชี Claude ของผู้ถาม ครั้งแรกจะขออนุญาตก่อน</span></div></form>`}
-  <p id="aerr" role="alert" class="no">${esc(askErr)}</p>
-  ${run?`<article class="qa"><h3>${esc(run.q)}</h3><div class="ans" id="live">${esc(plain(run.a)||'กำลังคิดคำตอบ')}</div></article>`:''}
-  ${[...S.chat].reverse().map(x=>`<article class="qa"><h3>${esc(x.q)}</h3>${x.c?`<p class="mute">${esc(x.c)}</p>`:''}<div class="ans">${esc(x.a)}</div>${src(x.s)}</article>`).join('')}
-  ${S.chat.length?'<div><button data-act="clearchat">ล้างคำถามทั้งหมด</button> <span class="mute">เก็บ 20 คำถามล่าสุด</span></div>':''}</div></section>`};
-const repaint=()=>{if(location.hash==='#ask')render(false)};
-const send=async()=>{const q=draft.trim();if(!q){askErr='พิมพ์คำถามก่อนส่ง';$('#aerr').textContent=askErr;$('#aq').focus();return}
-  if(run||!sample)return;const c=ctxOf(),ctl=new AbortController(),old=S.chat.filter(x=>x.c===(c?.label||'')).slice(-3);askErr='';run={q,a:'',ctl};draft='';repaint();
-  const msg=[...old.flatMap(x=>[{role:'user',content:x.q},{role:'assistant',content:x.a.slice(0,2500)}]),{role:'user',content:`${RULES}\n\n${c?c.body+'\n\n':''}คำถามของผู้เรียน: ${q}`}];
+  <div class="row"><button class="pri" ${run||sState==='wait'?'disabled':''}>${sState==='wait'?'กำลังเชื่อมต่อ':'ส่งคำถาม'}</button>${run?'<button type="button" data-act="stop">หยุดตอบ</button>':''}</div>
+  <p class="mute">${sState==='gem'?'Google Gemini เป็นผู้ตอบ อย่าพิมพ์ชื่อ เบอร์โทร หรือข้อมูลส่วนตัว':'Claude เป็นผู้ตอบ ใช้โควตาบัญชี Claude ของผู้ถาม ครั้งแรกจะขออนุญาตก่อน'} คำตอบอาจผิดได้ เรื่องกฎหมายควรตรวจตัวบทอีกครั้ง</p></form>`;
+V.ask=()=>`<section><div class="w askbox"><h1 tabindex="-1">ถามเรื่องที่ไม่เข้าใจ</h1><p>กดเลือกคำถาม หรือพิมพ์เอง คำตอบจะขึ้นในหน้านี้</p>
+  ${askForm(null)}<p id="aerr" role="alert" class="no">${esc(askErr)}</p>${live()}
+  ${[...S.chat].reverse().map(x=>(x.c?`<p class="mute">${esc(x.c)}</p>`:'')+qa(x)).join('')}
+  ${S.chat.length?'<div><button data-act="clearchat">ล้างคำถามทั้งหมด</button> <span class="mute">เก็บ 20 คำถามล่าสุด</span></div>':''}</div></section>`;
+let askOpen=false;
+const openAsk=()=>{const c=ctxOf();if(!c)return;const y=dlg.open?dlg.scrollTop:0;
+  box('ถามข้อนี้',`<div class="stackv askbox"><p class="mute">${esc(c.label)}</p>${S.chat.filter(x=>x.c===c.label).map(qa).join('')}${live()}<p id="aerr" role="alert" class="no">${esc(askErr)}</p>${askForm(c)}</div>`);askOpen=true;dlg.scrollTop=y};
+dlg.addEventListener('close',()=>{if(dlg.open)return;dlg.innerHTML='';if(askOpen){askOpen=false;cx=null;draft='';askErr=''}});
+const toLast=()=>{const e=askOpen?[...dlg.querySelectorAll('.qa')].at(-1):$('#liveq');e?.scrollIntoView({block:'start'})};
+const repaint=()=>{if(askOpen&&dlg.open)openAsk();else if(location.hash==='#ask'&&!dlg.open)render(false)};
+const gem=async(c,q,old,signal)=>{const x=await fetch(AI,{method:'POST',signal,headers:{'content-type':'application/json'},body:JSON.stringify({context:c?.body||'',question:q,history:old.map(x=>({q:x.q,a:x.a.slice(0,2500)}))})}),d=await x.json().catch(()=>({}));if(!x.ok||!d.text)throw{code:d.error||'busy'};return d};
+const WHY={not_granted:'ยังไม่ได้อนุญาตให้หน้านี้ถาม Claude กดส่งอีกครั้งแล้วเลือกอนุญาต',rate_limited:'ถามถี่เกินไปหรือโควตาหมด รอสักครู่แล้วส่งใหม่',limit:'วันนี้ถามครบจำนวนแล้ว พรุ่งนี้ถามได้ใหม่',quota:'ตอนนี้มีคนถามเต็มโควตา รอสักครู่ ถ้ายังไม่ได้ให้ลองพรุ่งนี้',setup:'ช่องถามยังตั้งค่าไม่ครบ กรุณาแจ้งผู้ดูแลเว็บ'};
+const send=async()=>{const q=draft.trim();if(!q){askErr='กดเลือกคำถาม หรือพิมพ์คำถามก่อนส่ง';$('#aerr').textContent=askErr;$('#aq').focus();return}
+  if(run||!(sample||sState==='gem'))return;const c=ctxOf(),ctl=new AbortController(),old=S.chat.filter(x=>x.c===(c?.label||'')).slice(-3);askErr='';run={q,a:'',ctl};draft='';repaint();toLast();
   const keep=(a,s)=>{a=plain(a).trim();if(!a)return;S.chat.push({at:now(),q,c:c?.label||'',a:a.slice(0,6000),s:(s||[]).filter(x=>/^https?:\/\//.test(x.url)).slice(0,5).map(x=>({url:x.url,title:String(x.title||'').slice(0,150)}))});S.chat=S.chat.slice(-20);save()};
-  try{const o={signal:ctl.signal,cache:false,onText:({text})=>{if(!run)return;run.a=text;const e=$('#live');if(e)e.textContent=plain(text)}};if(web&&useWeb)o.webSearch=true;
-    const x=await sample(msg,o);keep(x.text+(x.truncated?'\n\n(คำตอบยาวเกินจึงถูกตัด ถามต่อว่า “ต่อ” ได้)':''),x.sources)}
-  catch(e){if(ctl.signal.aborted)keep(run.a&&run.a+'\n\n(หยุดก่อนตอบจบ)');else{draft=q;askErr=e?.code==='not_granted'?'ยังไม่ได้อนุญาตให้หน้านี้ถาม Claude กดส่งอีกครั้งแล้วเลือกอนุญาต':e?.code==='rate_limited'?'ถามถี่เกินไปหรือโควตาหมด รอสักครู่แล้วส่งใหม่':'ส่งคำถามไม่สำเร็จ คำถามยังอยู่ในช่อง ลองส่งอีกครั้ง'}}
-  run=null;repaint()};
+  try{let x;if(sState==='gem')x=await gem(c,q,c?old:[],ctl.signal);else{
+      const msg=[...old.flatMap(x=>[{role:'user',content:x.q},{role:'assistant',content:x.a.slice(0,2500)}]),{role:'user',content:`${RULES}\n\n${c?c.body+'\n\n':''}คำถามของผู้เรียน: ${q}`}];
+      const o={signal:ctl.signal,cache:false,onText:({text})=>{if(!run)return;run.a=text;const e=$('#live');if(e)e.textContent=plain(text)}};if(web&&useWeb)o.webSearch=true;x=await sample(msg,o)}
+    keep(x.text+(x.truncated?'\n\n(คำตอบยาวเกินจึงถูกตัด พิมพ์ว่า “ต่อ” ได้)':''),x.sources)}
+  catch(e){if(ctl.signal.aborted)keep(run.a&&run.a+'\n\n(หยุดก่อนตอบจบ)');else{draft=q;askErr=WHY[e?.code]||'ส่งคำถามไม่สำเร็จ คำถามยังอยู่ในช่อง ลองส่งอีกครั้ง'}}
+  run=null;repaint();if(!askErr)toLast()};
 const connectAsk=async()=>{try{sample=await window.claude?.use?.('sample')||null;if(sample){try{web=!!(await sample.limits()).webSearch}catch{}}}catch{sample=null}
-  sState=sample?'on':'off';if(document.activeElement?.id==='aq'&&sample){const b=$('#af .pri');b.disabled=false;b.textContent='ส่งคำถาม'}else repaint()};
+  sState=sample?'on':AI?'gem':'off';if(document.activeElement?.id==='aq'&&sState!=='off'){const b=$('#af .pri');b.disabled=false;b.textContent='ส่งคำถาม';document.querySelectorAll('[data-sug]').forEach(x=>x.disabled=false)}else repaint()};
 
 /* แผนอ่านตามวันสอบ */
 const plan=()=>{const[y,m,d]=S.exam.split('-').map(Number),t=new Date();t.setHours(0,0,0,0);const e=new Date(y,m-1,d),n=Math.round((e-t)/864e5);if(!(n>0))return'<p class="no">เลือกวันสอบที่ยังมาไม่ถึง</p>';
@@ -296,7 +309,7 @@ V.none=()=>`<section><div class="w"><h1 tabindex="-1">ไม่มีข้อ�
 /* เส้นทางและเหตุการณ์ */
 const go=h=>{if(dlg.open)dlg.close();if(location.hash==='#'+h)render();else location.hash=h};
 let seq=0;
-const render=async(top=true)=>{const me=++seq,h=location.hash.slice(1)||'home',m=h.match(/^(quiz|result)-(.+)$/),v=m?m[1]:V[h]&&h!=='none'?h:'home';
+const render=async(top=true)=>{const me=++seq,h=location.hash.slice(1)||'home',m=h.match(/^(quiz|result)-(.+)$/),v=m?m[1]:V[h]&&h!=='none'&&(h!=='ask'||hasAsk)?h:'home';
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   mark=0;
   try{const a=m&&(m[1]==='quiz'?S.act:S.done)[m[2]];if(a)await need(a.ids);if(v==='focus'||v==='ask')await loadF();if(v==='stats'||v==='focus')await Promise.all(SETS.filter(n=>S.last[n]).map(load))}catch{return fail(render)}
@@ -313,14 +326,16 @@ document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if
   const b=e.target.closest('button');if(!b)return;const d=b.dataset,a=cur(),rk=location.hash.slice(8),done=S.done[rk];
   if(d.go)return go(d.go);if(d.set)return openSet(+d.set);
   if(d.start){const n=+d.start,k='set-'+n;return begin(k,'ชุดที่ '+n,ids(n),d.mode,S.hist.some(h=>h.key===k))}
-  if(d.ask||d.askt){cx=d.ask?{q:d.ask,from:location.hash.slice(1)}:{t:d.askt,from:'focus'};askErr='';return go('ask')}
+  if(d.ask||d.askt){cx=d.ask?{q:d.ask}:{t:d.askt};askErr='';draft='';
+    if(a?.mode==='practice'&&!a.pz){tick();a.pz=1;a.u=now();save();return void render(false).then(openAsk)}
+    return openAsk()}
   if(d.train){const t=F.find(x=>x.id===d.train);return void drill('ฝึก '+t.t,[t.t],'all',10,'practice')}
-  if(d.sug){draft=d.sug;const e=$('#aq');e.value=draft;e.focus();return}
+  if(d.sug){draft=d.sug;return void send()}
   if(d.exam){S.exam=d.exam;save();return void render(false)}
   if(d.at&&a)return move(a,+d.at);if(d.o&&a&&!b.disabled)return answer(a,+d.o);
   switch(d.act){
     case'close':dlg.close();break;
-    case'unctx':cx=null;render(false);break;case'stop':run?.ctl.abort();break;
+    case'stop':run?.ctl.abort();break;
     case'clearchat':box('ล้างคำถามทั้งหมด','<p>คำถามและคำตอบที่เก็บไว้จะหายถาวร</p><div class="row"><button data-act="clearchat2">ล้างทั้งหมด</button><button class="pri" data-act="close">เก็บไว้</button></div>');break;
     case'clearchat2':S.chat=[];S.cw=now();save();dlg.close();render(false);break;
     case'next':move(a,a.pos+1);break;case'prev':move(a,a.pos-1);break;
@@ -343,8 +358,8 @@ document.addEventListener('keydown',e=>{const a=cur();if(!a||dlg.open||e.ctrlKey
   if(/^[1-4]$/.test(e.key))answer(a,+a.ord[a.pos][e.key-1]);else if(e.key==='ArrowRight')move(a,a.pos+1);else if(e.key==='ArrowLeft')move(a,a.pos-1)});
 addEventListener('hashchange',()=>{if(dlg.open)dlg.close();render()});
 const start=async d=>{let l=null;try{l=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}
-  S=merge(merge(empty(),l),clean(d?.S))||empty();draft=d?.draft||'';cx=d?.cx||null;if(cx?.q)await need([cx.q]).catch(()=>{});await render();ready=true;connect();connectAsk()};
-window.claude?.hot?.snapshot?.(()=>({S,draft,cx}));
+  S=merge(merge(empty(),l),clean(d?.S))||empty();draft=location.hash==='#ask'&&d?.draft||'';if(!hasAsk)$('nav a[href="#ask"]').remove();await render();ready=true;connect();connectAsk()};
+window.claude?.hot?.snapshot?.(()=>({S,draft}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script></body></html>
