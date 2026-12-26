@@ -80,7 +80,7 @@ dialog>.stackv>.row:first-child{position:sticky;top:-20px;background:var(--bg);m
 <script>
 {
 /* ที่อยู่ตัวกลางช่องถาม Gemini เช่น https://ocsc-ask.ชื่อ.workers.dev (ดู worker/README.md) เว้นว่างไว้ = ปิดช่องถามนอก claude.ai */
-const AI=window.OCSC_AI||'',hasAsk=!!(window.claude||AI);
+const AI=window.OCSC_AI??'https://ocsc-exam-2570.khunart-nak.workers.dev/',hasAsk=!!(window.claude||AI);
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg'),L=['ก','ข','ค','ง'];
 const SUB={an:{n:'คิดวิเคราะห์',f:'ความสามารถในการคิดวิเคราะห์',q:50},en:{n:'ภาษาอังกฤษ',f:'ภาษาอังกฤษ',q:25},gv:{n:'ข้าราชการที่ดี',f:'ความรู้และลักษณะการเป็นข้าราชการที่ดี',q:25}};
 const TOP={an:['อนุกรม','คณิตศาสตร์ทั่วไป','ข้อมูลตาราง','เงื่อนไขสัญลักษณ์','เงื่อนไขภาษา','อุปมาอุปไมย','เรียงประโยค','อ่านและสรุปความ'],en:['Conversation','Vocabulary','Grammar','Reading'],gv:['ระเบียบบริหารราชการแผ่นดิน','บริหารกิจการบ้านเมืองที่ดี','วิธีปฏิบัติราชการทางปกครอง','ความผิดต่อตำแหน่งหน้าที่','ความรับผิดทางละเมิด','มาตรฐานทางจริยธรรม']};
