@@ -12,8 +12,13 @@
     // เว็บที่อนุญาตให้ถามได้ คั่นด้วย ,
     "ORIGINS": "https://khunart-nak.github.io",
     // ลองตามลำดับ ถ้าโควตาตัวแรกหมดจะใช้ตัวถัดไป
-    "MODELS": "gemini-flash-latest,gemini-flash-lite-latest"
+    "MODELS": "gemini-flash-latest,gemini-flash-lite-latest",
+    // Client ID สำหรับปุ่มล็อกอิน Google ไม่ใช่ความลับ ต้องตรงกับ GID ใน docs/index.html
+    "GOOGLE_CLIENT_ID": ""
   },
   // ไม่ใส่ id เพื่อให้ wrangler สร้างที่เก็บให้เองตอนติดตั้ง
-  "kv_namespaces": [{ "binding": "LIMIT" }]
+  "kv_namespaces": [{ "binding": "LIMIT" }],
+  // ที่เก็บความคืบหน้า แยกหนึ่งคนต่อหนึ่งที่เก็บ
+  "durable_objects": { "bindings": [{ "name": "USERS", "class_name": "User" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["User"] }]
 }

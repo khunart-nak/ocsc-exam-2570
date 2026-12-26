@@ -81,6 +81,8 @@ dialog>.stackv>.row:first-child{position:sticky;top:-20px;background:var(--bg);m
 {
 /* ที่อยู่ตัวกลางช่องถาม Gemini เช่น https://ocsc-ask.ชื่อ.workers.dev (ดู worker/README.md) เว้นว่างไว้ = ปิดช่องถามนอก claude.ai */
 const AI=window.OCSC_AI??'https://ocsc-exam-2570.khunart-nak.workers.dev/',hasAsk=!!(window.claude||AI);
+/* Client ID ของปุ่มล็อกอิน Google (ไม่ใช่ความลับ) เว้นว่างไว้ = ไม่ต้องล็อกอิน บน claude.ai ใช้บัญชี Claude อยู่แล้ว */
+const GID=window.OCSC_GID??'',gate=!!(GID&&AI&&!window.claude);
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg'),L=['ก','ข','ค','ง'];
 const SUB={an:{n:'คิดวิเคราะห์',f:'ความสามารถในการคิดวิเคราะห์',q:50},en:{n:'ภาษาอังกฤษ',f:'ภาษาอังกฤษ',q:25},gv:{n:'ข้าราชการที่ดี',f:'ความรู้และลักษณะการเป็นข้าราชการที่ดี',q:25}};
 const TOP={an:['อนุกรม','คณิตศาสตร์ทั่วไป','ข้อมูลตาราง','เงื่อนไขสัญลักษณ์','เงื่อนไขภาษา','อุปมาอุปไมย','เรียงประโยค','อ่านและสรุปความ'],en:['Conversation','Vocabulary','Grammar','Reading'],gv:['ระเบียบบริหารราชการแผ่นดิน','บริหารกิจการบ้านเมืองที่ดี','วิธีปฏิบัติราชการทางปกครอง','ความผิดต่อตำแหน่งหน้าที่','ความรับผิดทางละเมิด','มาตรฐานทางจริยธรรม']};
@@ -113,12 +115,40 @@ const merge=(a,b)=>{ // รวมข้อมูลสองเครื่อ�
   return o};
 const say=m=>$('#sync').textContent=m;
 let busy=false,dirty=false,tm=0,localOk=true;
-const save=()=>{S.t=now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{localOk=false}dirty=true;clearTimeout(tm);tm=setTimeout(push,1500)};
+const save=()=>{if(gate&&!U)return;S.t=now();try{localStorage.setItem(mine(),JSON.stringify(S))}catch{localOk=false}dirty=true;clearTimeout(tm);tm=setTimeout(push,1500)};
 const push=async()=>{if(!ref||busy||!dirty)return;busy=true;dirty=false;
   try{await ref.set(JSON.parse(JSON.stringify(S)));say('บันทึกความคืบหน้าแล้ว เปิดจากเครื่องอื่นด้วยบัญชีเดียวกันก็ทำต่อได้')}
-  catch{dirty=true;say('บันทึกออนไลน์ไม่สำเร็จ ตอนนี้เก็บไว้ในเบราว์เซอร์นี้ และจะลองใหม่เมื่อตอบข้อถัดไป');busy=false;return}
+  catch(e){dirty=true;if(e.code===401){busy=false;return out('หมดเวลาล็อกอินแล้ว กรุณาล็อกอินอีกครั้ง ความคืบหน้ายังอยู่')}say('บันทึกออนไลน์ไม่สำเร็จ ตอนนี้เก็บไว้ในเบราว์เซอร์นี้ และจะลองใหม่เมื่อตอบข้อถัดไป');busy=false;return}
   busy=false;if(dirty)push()};
-const connect=async()=>{const local=()=>say(localOk?'ความคืบหน้าเก็บไว้ในเบราว์เซอร์นี้เท่านั้น':'เบราว์เซอร์นี้ไม่ให้บันทึก ความคืบหน้าจะหายเมื่อปิดหน้า');local();
+/* บัญชี Google: แต่ละคนมีที่เก็บของตัวเอง ทั้งในเครื่องและออนไลน์ */
+const SK=KEY+'-user',mine=()=>U?KEY+':'+U.id:KEY,read=k=>{try{return clean(JSON.parse(localStorage.getItem(k)))}catch{return null}};
+let U=null,rev=0,why='';
+if(gate)try{U=JSON.parse(localStorage.getItem(SK))}catch{}
+const api=async(path,method,body,u=U)=>{const x=await fetch(new URL(path,AI),{method,signal:AbortSignal.timeout(20000),headers:{...(body?{'content-type':'application/json'}:{}),...(u?{authorization:'Bearer '+u.token}:{})},body:body&&JSON.stringify(body)}),j=await x.json().catch(()=>({}));
+  if(!x.ok&&x.status!==409)throw Object.assign(Error(j.error||x.status),{code:x.status});return{...j,code:x.status}};
+const cloud={set:async s=>{for(let i=0;i<3;i++){const u=U,r=await api('me','PUT',{rev,S:s});if(U!==u)return;rev=r.rev;if(r.code!==409)return;const c=clean(r.S);if(c)S=merge(S,c);s=S}throw Error('conflict')}};
+const out=m=>{clearTimeout(tm);run?.ctl.abort();U=null;ref=null;rev=0;dirty=false;S=empty();why=m||'';try{localStorage.removeItem(SK)}catch{}say('');if(dlg.open)dlg.close();render()};
+const flush=async()=>{clearTimeout(tm);for(let i=0;i<50&&busy;i++)await new Promise(r=>setTimeout(r,100));await push()};
+const connectUser=async()=>{const u=U;if(!u)return;say('กำลังเปิดความคืบหน้าของคุณ');
+  try{const r=await api('me','GET');if(U!==u)return;const c=clean(r.S),before=JSON.stringify(S);rev=r.rev;if(c)S=merge(S,c);ref=cloud;const after=JSON.stringify(S);
+    if(after!==before&&!dlg.open&&location.hash!=='#drill'&&document.activeElement?.tagName!=='TEXTAREA')render(false);
+    say('ความคืบหน้าบันทึกไว้กับบัญชี Google ของคุณ เปิดจากเครื่องอื่นก็ทำต่อได้');if(S.t&&after!==JSON.stringify(c))dirty=true;if(dirty)push()}
+  catch(e){if(U!==u)return;if(e.code===401)return out('หมดเวลาล็อกอินแล้ว กรุณาล็อกอินอีกครั้ง ความคืบหน้ายังอยู่');say('ต่ออินเทอร์เน็ตไม่ได้ ตอนนี้เก็บไว้ในเครื่องนี้ก่อน');setTimeout(()=>U===u&&!ref&&connectUser(),30000)}};
+const signIn=async r=>{const g=$('#gerr');if(g)g.textContent='กำลังเข้าสู่ระบบ';
+  try{const x=await api('login','POST',{credential:r.credential},null);U={token:x.token,id:x.id,name:x.name};why='';try{localStorage.setItem(SK,JSON.stringify(U))}catch{}}
+  catch{if($('#gerr'))$('#gerr').textContent='เข้าสู่ระบบไม่สำเร็จ ลองกดปุ่มอีกครั้ง';return}
+  S=merge(empty(),read(mine()));await connectUser();if(!U)return;await render();
+  const old=read(KEY);let asked=null;try{asked=localStorage.getItem(mine()+':old')}catch{}
+  if(old&&!asked&&(old.hist.length||Object.keys(old.act).length||Object.keys(old.last).length))box('พบผลที่เคยทำไว้ในเครื่องนี้','<p>เป็นผลของคุณหรือไม่ ถ้าใช่จะย้ายเข้าบัญชีของคุณ</p><div class="row"><button class="pri" data-act="take">ใช่ ย้ายมาบัญชีฉัน</button><button data-act="notmine">ไม่ใช่ของฉัน</button></div>')};
+let gsi=null;
+const gbtn=async()=>{try{await(gsi??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;s.onerror=no;document.head.append(s)}));
+    const d=$('#gbtn');if(!d)return;if(!gbtn.on){google.accounts.id.initialize({client_id:GID,callback:signIn});gbtn.on=true}
+    google.accounts.id.renderButton(d,{size:'large',theme:'outline',text:'signin_with',locale:'th',width:Math.min(340,d.clientWidth||300)})}
+  catch{gsi=null;if($('#gerr'))$('#gerr').textContent='เปิดปุ่ม Google ไม่ได้ ตรวจสัญญาณอินเทอร์เน็ตแล้วโหลดหน้านี้ใหม่'}};
+const inLine=/\bLine\//i.test(navigator.userAgent),inApp=inLine||/FBAN|FBAV|Instagram/.test(navigator.userAgent);
+const who=()=>U?`<div class="row"><span>บัญชีของ <b>${esc(U.name)}</b></span><button data-act="logout">ออกจากระบบ</button></div>`:'';
+addEventListener('storage',e=>{if(gate&&e.key===SK)location.reload()});
+const connect=async()=>{if(gate)return connectUser();const local=()=>say(localOk?'ความคืบหน้าเก็บไว้ในเบราว์เซอร์นี้เท่านั้น':'เบราว์เซอร์นี้ไม่ให้บันทึก ความคืบหน้าจะหายเมื่อปิดหน้า');local();
   try{const d=await window.claude?.use?.('db'),u=await window.claude?.use?.('user');if(!d||!u)return;
     const id=await u.id();if(!id)return;const r=d.doc('data/users/'+id+'/progress'),s=await r.get();
     if(!s.exists&&s.metadata?.fromCache)return;
@@ -190,7 +220,7 @@ V.home=()=>{const acts=Object.values(S.act).sort((a,b)=>b.u-a.u),a=acts[0],next=
   <div class="row">${a?`<button class="pri" data-go="quiz-${a.key}">ทำต่อ ${esc(a.title)} ข้อ ${a.pos+1}</button>`:`<button class="pri" data-set="${next}">เริ่มทำชุดที่ ${next}</button>`}${w?`<button data-act="wrong">ทบทวนข้อที่ผิด ${w} ข้อ</button>`:''}</div>
   <p class="mute">${done?`ทำจบแล้ว ${done} จาก 10 ชุด`:'ชุดที่ 1 เหมาะกับการวัดพื้นฐานก่อนเริ่มอ่าน'}</p></div>
   <div class="sheet" role="img" aria-label="กระดาษคำตอบ ตอบแล้ว ${show?answered(show):0} ข้อ"><div class="row sp"><span>กระดาษคำตอบ ${a?esc(a.title):'ชุดที่ '+next}</span><span class="num">${show?answered(show):0}/${show?show.ids.length:100}</span></div>${sheetSvg(shown(show))}</div></div></div>
-  <section style="padding-bottom:0"><div class="w"><div class="row"><button data-go="focus">อ่านสรุปหัวข้อที่ต้องเน้น</button><button data-go="guide">ดูแนวทางสอบและแผนอ่าน</button>${hasAsk?'<button data-go="ask">ถามเรื่องที่ไม่เข้าใจ</button>':''}</div></div></section><section><div class="w"><h2>เลือกชุดข้อสอบ</h2><p>ทุกชุดมีคิดวิเคราะห์ 50 ข้อ ภาษาอังกฤษ 25 ข้อ และความรู้การเป็นข้าราชการที่ดี 25 ข้อ</p>
+  <section style="padding-bottom:0"><div class="w">${who()}<div class="row"><button data-go="focus">อ่านสรุปหัวข้อที่ต้องเน้น</button><button data-go="guide">ดูแนวทางสอบและแผนอ่าน</button>${hasAsk?'<button data-go="ask">ถามเรื่องที่ไม่เข้าใจ</button>':''}</div></div></section><section><div class="w"><h2>เลือกชุดข้อสอบ</h2><p>ทุกชุดมีคิดวิเคราะห์ 50 ข้อ ภาษาอังกฤษ 25 ข้อ และความรู้การเป็นข้าราชการที่ดี 25 ข้อ</p>
   <div class="sets">${SETS.map(n=>{const k='set-'+n,A=S.act[k],h=S.hist.filter(x=>x.key===k),b=h.at(-1),l=S.last[n]||'';
     return`<button class="set" data-set="${n}"><span class="row sp"><b>ชุดที่ ${n}</b>${b?`<span class="tag ${passed(b)?'ok':'no'}">${passed(b)?'✓ ผ่านเกณฑ์':'ยังไม่ผ่านเกณฑ์'}</span>`:''}</span><span class="strip" aria-hidden="true">${Array.from({length:100},(_,i)=>`<i class="${l[i]==='1'?'r':l[i]==='0'?'x':A&&A.ans[i]!=='-'?'d':''}"></i>`).join('')}</span><span class="mute">${A?`ค้างอยู่ข้อ ${A.pos+1} ตอบแล้ว ${answered(A)} ข้อ`:b?`ล่าสุด ${total(b)[0]*2} จาก 200 คะแนน ทำแล้ว ${h.length} รอบ`:'ยังไม่ได้ทำ'}</span></button>`}).join('')}</div></div></section>`};
 
@@ -233,7 +263,7 @@ V.stats=()=>{const all=byTopic();
   const h=[...S.hist].reverse(),seen=Object.values(all).reduce((s,v)=>s+v[1],0);
   return`<section><div class="w"><h1 tabindex="-1">สถิติ</h1>${seen?`<p>ทำไปแล้ว ${seen.toLocaleString()} จาก 1,000 ข้อ ตัวเลขด้านล่างนับจากคำตอบล่าสุดของแต่ละข้อ</p><div class="three">${Object.keys(TOP).map(k=>`<div class="stackv" style="align-content:start"><h2>${SUB[k].n}</h2>${TOP[k].map(t=>{const v=all[t];return`<div><div class="row sp"><span>${t}</span><b class="num">${v?`${pc(v)}% (${v[0]}/${v[1]})`:'ยังไม่ได้ทำ'}</b></div>${bar(v?pc(v):0,pass(k))}</div>`}).join('')}</div>`).join('')}</div><p class="mute">เส้นตั้งคือเกณฑ์ผ่านของวิชานั้น</p>`:'<p>ยังไม่มีข้อมูล เริ่มทำชุดแรกแล้วผลแยกรายเรื่องจะแสดงที่นี่</p><div><button class="pri" data-set="1">เริ่มทำชุดที่ 1</button></div>'}
   ${h.length?`<h2>ประวัติการทำ</h2><div class="scroll"><table><tr><th>วันที่</th><th>ชุด</th><th>คิดวิเคราะห์</th><th>อังกฤษ</th><th>ข้าราชการ</th><th>รวม</th></tr>${h.slice(0,50).map(x=>`<tr class="num"><td>${day(x.at)}</td><td>${esc(x.title)}</td>${Object.keys(SUB).map(k=>`<td>${x.sub[k]?pc(x.sub[k])+'%':'–'}</td>`).join('')}<td><b>${total(x).join('/')}</b></td></tr>`).join('')}</table></div>`:''}
-  ${seen||h.length?`<div class="row">${degree()}<button data-act="wipe">ล้างสถิติทั้งหมด</button></div>`:''}</div></section>`};
+  ${seen||h.length?`<div class="row">${degree()}<button data-act="wipe">ล้างสถิติทั้งหมด</button></div>`:''}${U?who()+'<div><button data-act="del">ลบบัญชีและข้อมูลของฉัน</button></div>':''}</div></section>`};
 
 /* สรุปหัวข้อที่ต้องเน้น */
 let F=null;const loadF=async()=>{if(F)return;const x=await fetch('focus.json');if(!x.ok)throw Error(x.status);F=await x.json()};
@@ -304,16 +334,21 @@ V.guide=()=>{const t=new Date();t.setHours(0,0,0,0);return`<section><div class="
   <h2>เทคนิคที่ใช้ได้ทุกวิชา</h2><ul><li>อ่านคำถามก่อนข้อมูล โดยเฉพาะคำว่า “ไม่” “ยกเว้น” “มากที่สุด”</li><li>ตัดตัวเลือกที่ผิดแน่ก่อน เหลือสองข้อแล้วค่อยเทียบ</li><li>ผ่านไป 90 นาทีควรทำได้ราว 55 ข้อ ถ้าช้ากว่านี้ให้ข้ามโจทย์คำนวณยาว</li><li>อย่าเปลี่ยนคำตอบถ้าไม่มีเหตุผลใหม่ชัดเจน</li><li>10 นาทีสุดท้ายตรวจว่าตอบครบ เว้นแต่คำชี้แจงระบุว่าหักคะแนนข้อผิด</li><li>คืนก่อนสอบเตรียมบัตรประชาชน เอกสารสมัคร และเส้นทางตามที่ประกาศกำหนด</li></ul>
   <h2>กฎหมายใหม่ที่ควรจับตา</h2><p>พ.ร.บ.การอำนวยความสะดวกในการพิจารณาอนุญาตและการให้บริการแก่ประชาชน พ.ศ. 2569 มีรายงานว่ามีผลใช้บังคับ 4 ม.ค. 2570 แทนฉบับปี 2558 ยังไม่ได้ออกเป็นข้อสอบในแอปนี้ ควรอ่านตัวบทเพิ่ม</p>
   <h2>แหล่งข้อมูลกำหนดการและเกณฑ์</h2><ul>${[['ไทยรัฐ: การสอบ ก.พ. 2570','https://www.thairath.co.th/scoop/interview/2975419'],['ฐานเศรษฐกิจ: กำหนดการสอบ','https://www.thansettakij.com/general-news/676327'],['สอบโอเค: e-Exam 2570','https://www.sob-ok.com/ocsc/news/ocsc-e-exam-2570'],['สอบได้: โครงสร้างข้อสอบภาค ก','https://sobdai.com/articles/what-is-ocsc-general-exam-part-a'],['Thai Local: พ.ร.บ.อำนวยความสะดวก 2569','https://thailocal.org/law/facilitation-2026']].map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join('')}</ul></div></section>`};
+V.login=()=>`<section><div class="w askbox"><h1 tabindex="-1">เข้าสู่ระบบก่อนทำข้อสอบ</h1><p>ใช้บัญชี Google ของคุณ ระบบจะจำข้อที่ทำค้างและคะแนนแยกของแต่ละคน เปิดจากเครื่องไหนก็ทำต่อได้</p>${why?`<p class="tag no">${why}</p>`:''}
+  ${inApp?`<div class="ctx">Google ไม่ให้ล็อกอินจากหน้าต่างใน LINE หรือ Facebook ${inLine?'กดปุ่มนี้เพื่อเปิดในเบราว์เซอร์ก่อน':'กดปุ่ม ⋯ มุมบน แล้วเลือกเปิดในเบราว์เซอร์ก่อน'}</div>${inLine?`<div><a class="btn pri" style="display:inline-block;text-decoration:none" href="${esc(location.pathname)}?openExternalBrowser=1">เปิดในเบราว์เซอร์</a></div>`:''}`:''}
+  <div id="gbtn" style="min-height:44px"></div><p id="gerr" role="status" class="tag"></p>
+  <p class="mute">เว็บนี้ไม่เห็นรหัสผ่าน และไม่เก็บอีเมลหรือชื่อไว้บนเซิร์ฟเวอร์ เก็บเฉพาะผลการทำข้อสอบกับคำถามที่คุณเคยถาม ลบได้เองในหน้าสถิติ</p>
+  <div class="row"><button data-go="focus">อ่านสรุปก่อน</button><button data-go="guide">ดูแนวทางสอบ</button></div></div></section>`;
 V.none=()=>`<section><div class="w"><h1 tabindex="-1">ไม่มีข้อสอบที่ค้างอยู่</h1><p>ชุดนี้ส่งไปแล้วหรือยังไม่ได้เริ่ม เลือกชุดจากหน้าแรกได้เลย</p><div><button class="pri" data-go="home">เลือกชุดข้อสอบ</button></div></div></section>`;
 
 /* เส้นทางและเหตุการณ์ */
 const go=h=>{if(dlg.open)dlg.close();if(location.hash==='#'+h)render();else location.hash=h};
 let seq=0;
-const render=async(top=true)=>{const me=++seq,h=location.hash.slice(1)||'home',m=h.match(/^(quiz|result)-(.+)$/),v=m?m[1]:V[h]&&h!=='none'&&(h!=='ask'||hasAsk)?h:'home';
+const render=async(top=true)=>{const me=++seq,h=location.hash.slice(1)||'home',lock=gate&&!U&&h!=='focus'&&h!=='guide',m=!lock&&h.match(/^(quiz|result)-(.+)$/),v=lock?'login':m?m[1]:V[h]&&h!=='none'&&h!=='login'&&(h!=='ask'||hasAsk)?h:'home';
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   mark=0;
   try{const a=m&&(m[1]==='quiz'?S.act:S.done)[m[2]];if(a)await need(a.ids);if(v==='focus'||v==='ask')await loadF();if(v==='stats'||v==='focus')await Promise.all(SETS.filter(n=>S.last[n]).map(load))}catch{return fail(render)}
-  if(me!==seq)return;app.innerHTML=V[v](m?.[2]);if(v==='quiz')mark=now();
+  if(me!==seq)return;app.innerHTML=V[v](m?.[2]);if(v==='quiz')mark=now();if(v==='login')gbtn();
   if(v==='result'){$('#rf')&&($('#rf').value=revF,$('#rs').value=revS)}
   if(top){scrollTo(0,0);if(ready)app.querySelector('h1')?.focus({preventScroll:true})}};
 const move=(a,i)=>{if(i<0||i>=a.ids.length)return;tick();a.pz=0;a.pos=i;a.u=now();save();if(dlg.open)dlg.close();render()};
@@ -324,7 +359,7 @@ const ask=a=>{const left=a.ids.length-answered(a),f=[...a.flag].filter(c=>c==='1
   box('ส่งข้อสอบ',`<p>${left?`ยังไม่ได้ตอบ ${left} ข้อ ข้อที่เว้นไว้จะไม่ได้คะแนน`:'ตอบครบทุกข้อแล้ว'}${f?` และปักธงไว้ ${f} ข้อ`:''}</p><div class="row"><button class="pri" data-act="finish">ส่งและดูผล</button>${left?'<button data-act="blank">ไปข้อที่ยังไม่ตอบ</button>':''}</div>`)};
 document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j){e.preventDefault();const x=$('#t-'+j.dataset.jump);x.scrollIntoView();x.querySelector('button').focus({preventScroll:true});return}
   const b=e.target.closest('button');if(!b)return;const d=b.dataset,a=cur(),rk=location.hash.slice(8),done=S.done[rk];
-  if(d.go)return go(d.go);if(d.set)return openSet(+d.set);
+  if(d.go)return go(d.go);if(gate&&!U)return go('home');if(d.set)return openSet(+d.set);
   if(d.start){const n=+d.start,k='set-'+n;return begin(k,'ชุดที่ '+n,ids(n),d.mode,S.hist.some(h=>h.key===k))}
   if(d.ask||d.askt){cx=d.ask?{q:d.ask}:{t:d.askt};askErr='';draft='';
     if(a?.mode==='practice'&&!a.pz){tick();a.pz=1;a.u=now();save();return void render(false).then(openAsk)}
@@ -346,6 +381,11 @@ document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if
     case'again':if(rk.startsWith('set-'))openSet(+rk.slice(4));else begin(rk,done.title,done.ids,done.mode,true);break;
     case'redo':begin('drill','ข้อที่ผิด',done.ids.filter((id,i)=>+done.ans[i]!==Q[id].a),'practice',true);break;
     case'wrong':drill('ทบทวนข้อที่ผิด',[],'0',25,'practice');break;
+    case'take':{const o=read(KEY);if(o){S=merge(S,o);save()}try{localStorage.removeItem(KEY)}catch{}dlg.close();render();break}
+    case'notmine':try{localStorage.setItem(mine()+':old','1')}catch{}dlg.close();break;
+    case'logout':{b.disabled=true;const u=U,k=mine();tick(true);flush().then(()=>{if(U!==u)return;if(!dirty&&ref)try{localStorage.removeItem(k)}catch{}api('logout','POST',{},u).catch(()=>{});window.google?.accounts.id.disableAutoSelect();out();go('home')});break}
+    case'del':box('ลบบัญชีและข้อมูลของฉัน','<p>ประวัติ คะแนน ข้อที่ค้าง และคำถามของคุณในเว็บนี้จะหายถาวร บัญชี Google ของคุณไม่ถูกลบ</p><p id="derr" class="tag no" role="status"></p><div class="row"><button data-act="del2">ลบถาวร</button><button class="pri" data-act="close">เก็บไว้</button></div>');break;
+    case'del2':{b.disabled=true;const u=U,k=mine();clearTimeout(tm);dirty=false;api('me','DELETE').then(()=>{if(U!==u)return;try{localStorage.removeItem(k)}catch{}out('ลบข้อมูลของคุณแล้ว');go('home')}).catch(()=>{b.disabled=false;if($('#derr'))$('#derr').textContent='ลบไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง'});break}
     case'wipe':box('ล้างสถิติทั้งหมด','<p>ประวัติ คะแนน และข้อสอบที่ค้างอยู่จะหายถาวร</p><div class="row"><button data-act="wipe2">ล้างทั้งหมด</button><button class="pri" data-act="close">เก็บไว้</button></div>');break;
     case'wipe2':S={...empty(),deg:S.deg,exam:S.exam,chat:S.chat,cw:S.cw,wipe:now()};save();go('home')}});
 document.addEventListener('change',e=>{const i=e.target.id;if(i==='aw')useWeb=e.target.checked;if(i==='exam'&&/^\d{4}-\d\d-\d\d$/.test(e.target.value)){S.exam=e.target.value;save();$('#plan').innerHTML=plan()}
@@ -357,7 +397,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==
 document.addEventListener('keydown',e=>{const a=cur();if(!a||dlg.open||e.ctrlKey||e.metaKey||e.altKey||/SELECT|INPUT|TEXTAREA/.test(e.target.tagName))return;
   if(/^[1-4]$/.test(e.key))answer(a,+a.ord[a.pos][e.key-1]);else if(e.key==='ArrowRight')move(a,a.pos+1);else if(e.key==='ArrowLeft')move(a,a.pos-1)});
 addEventListener('hashchange',()=>{if(dlg.open)dlg.close();render()});
-const start=async d=>{let l=null;try{l=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}
+const start=async d=>{const l=gate&&!U?null:read(mine());
   S=merge(merge(empty(),l),clean(d?.S))||empty();draft=location.hash==='#ask'&&d?.draft||'';if(!hasAsk)$('nav a[href="#ask"]').remove();await render();ready=true;connect();connectAsk()};
 window.claude?.hot?.snapshot?.(()=>({S,draft}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

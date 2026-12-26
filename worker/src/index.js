@@ -1,4 +1,6 @@
 // ตัวกลางระหว่างเว็บสนามซ้อม ก.พ. กับ Gemini: เก็บคีย์ไว้ฝั่งเซิร์ฟเวอร์ จำกัดจำนวนคำถาม และจำคำตอบที่ถามซ้ำ
+import { account, User } from './account.js';
+export { User };
 const RULES = `คุณเป็นติวเตอร์สอบ ก.พ. ภาค ก ผู้เรียนบางคนเป็นผู้สูงอายุ ตอบภาษาไทยง่าย ๆ ประโยคสั้น ตรงคำถาม ไม่เกินราว 200 คำ
 เริ่มจากคำตอบหรือจุดที่น่าจะติด แล้วอธิบายทีละขั้น คิดทวนเฉลยที่ให้มาด้วยตัวเอง ถ้าเห็นว่าผิดให้บอกตรง ๆ
 เรื่องกฎหมาย ถ้าไม่แน่ใจเลขมาตรา จำนวนวัน หรือการแก้ไขล่าสุด ให้บอกว่าไม่แน่ใจและให้ตรวจตัวบท ห้ามแต่งข้อมูล ห้ามอ้างว่ารู้ข้อสอบจริง
@@ -51,7 +53,7 @@ async function status(env) {
     try { const r = await fetch(API + 'models?pageSize=1', { headers: { 'x-goog-api-key': env.GEMINI_KEY }, signal: AbortSignal.timeout(10000) }); key = r.ok ? 'คีย์ Gemini ใช้ได้ ✓' : `คีย์ Gemini ใช้ไม่ได้ (รหัส ${r.status}) ✗`; }
     catch { key = 'ติดต่อ Gemini ไม่ได้ ลองเปิดหน้านี้ใหม่'; }
   }
-  return new Response(`ตัวกลางช่องถาม สนามซ้อม ก.พ.\n\n${key}\n${env.LIMIT ? 'ตัวนับจำนวนคำถามพร้อม ✓' : 'ยังไม่ได้ผูกตัวนับ KV ชื่อ LIMIT ✗'}\n\nถ้าขึ้น ✓ ทั้งสองบรรทัด ให้คัดลอกที่อยู่ของหน้านี้ไปใส่ในเว็บ\n`, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+  return new Response(`ตัวกลางช่องถาม สนามซ้อม ก.พ.\n\n${key}\n${env.LIMIT ? 'ตัวนับจำนวนคำถามพร้อม ✓' : 'ยังไม่ได้ผูกตัวนับ KV ชื่อ LIMIT ✗'}\n${env.GOOGLE_CLIENT_ID && env.USERS ? 'ล็อกอินด้วย Google ตั้งค่าแล้ว' : 'ล็อกอินด้วย Google ยังไม่ได้ตั้งค่า'}\n\nถ้าขึ้น ✓ ทั้งสองบรรทัด ช่องถามพร้อมใช้\n`, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
 }
 
 export default {
@@ -59,9 +61,12 @@ export default {
     const origin = req.headers.get('origin') || '', ok = (env.ORIGINS || '').split(',').map(s => s.trim()).includes(origin);
     const cors = ok ? { 'access-control-allow-origin': origin, vary: 'origin' } : {};
     const send = (body, code = 200) => Response.json(body, { status: code, headers: cors });
-    if (req.method === 'GET') return status(env);
-    if (req.method === 'OPTIONS') return new Response(null, { status: ok ? 204 : 403, headers: { ...cors, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } });
-    if (req.method !== 'POST' || !ok) return send({ error: 'forbidden' }, 403);
+    const path = new URL(req.url).pathname;
+    if (req.method === 'GET' && path === '/') return status(env);
+    if (req.method === 'OPTIONS') return new Response(null, { status: ok ? 204 : 403, headers: { ...cors, 'access-control-allow-methods': 'GET, POST, PUT, DELETE', 'access-control-allow-headers': 'content-type, authorization', 'access-control-max-age': '86400' } });
+    if (!ok) return send({ error: 'forbidden' }, 403);
+    if (path !== '/') return account(path, req, env, send);
+    if (req.method !== 'POST') return send({ error: 'forbidden' }, 403);
     if (!env.GEMINI_KEY || !env.LIMIT) return send({ error: 'setup' }, 500);
 
     let b;
