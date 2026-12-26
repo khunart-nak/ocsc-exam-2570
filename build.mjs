@@ -1,4 +1,4 @@
-import fs from 'fs';import{rng,shuffle,math,series,symbolBlock,langBlock,tableBlock}from'./gen.mjs';
+import fs from 'fs';import{rng,shuffle,math,series,symbolBlock,langBlock,tableBlock}from'./docs/gen.js';
 const dir=new URL('.',import.meta.url).pathname,rd=f=>fs.readFileSync(dir+'content/'+f+'.txt','utf8').trim().split('\n').map(x=>x.replace(/\\n/g,'\n'));
 const row=l=>{const[q,a,b,c,d,e]=l.split('|');return{q,a,d:[b,c,d],e}};
 const R=rng(2570),sets=[...Array(10)].map(()=>[]);

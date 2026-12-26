@@ -90,25 +90,29 @@ const FULL=3*3600,SETS=[1,2,3,4,5,6,7,8,9,10],KEY='ocsc2570';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const txt=s=>esc(s).replaceAll('&#60;u&#62;','<u>').replaceAll('&#60;/u&#62;','</u>');
 const now=()=>Date.now(),pass=s=>s==='en'?50:s==='an'&&S.deg==='m'?65:60;
-const empty=()=>({v:1,t:0,wipe:0,deg:'b',act:{},done:{},hist:[],last:{},lu:0,exam:'2027-03-26',chat:[],cw:0});
+const empty=()=>({v:1,t:0,wipe:0,deg:'b',act:{},done:{},hist:[],last:{},lu:0,exam:'2027-03-26',chat:[],cw:0,rl:[],rn:0});
 let S=empty(),Q={},db=null,ref=null,revF='wrong',revS='all',ready=false;
 
 /* คลังข้อสอบ */
 const loads={};
 const load=n=>loads[n]??=fetch(`set${n}.json`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(a=>{a.forEach(x=>Q[x.id]=x);return a}).catch(e=>{delete loads[n];throw e});
-const need=ids=>Promise.all([...new Set(ids.map(i=>i.split('-')[0]))].map(load));
+let G=null,gt=0; // ตัวสร้างโจทย์ใหม่ รหัสข้อที่ขึ้นต้นด้วย r สร้างขึ้นจากเมล็ดสุ่มในรหัส
+const gen=async()=>G??=await import('./gen.js'+(gt++?'?'+gt:''));
+const need=async ids=>{const f=ids.filter(i=>i[0]==='r');await Promise.all([...[...new Set(ids.filter(i=>i[0]!=='r').map(i=>i.split('-')[0]))].map(load),f.length&&gen()]);for(const i of f)Q[i]??=G.make(i)};
 const ids=n=>Array.from({length:100},(_,i)=>`${n}-${i+1}`);
 const lastOf=id=>{const[n,i]=id.split('-');return(S.last[n]||'')[i-1]||'.'};
-const setLast=(id,v)=>{const[n,i]=id.split('-'),a=(S.last[n]||'.'.repeat(100)).split('');a[i-1]=v;S.last[n]=a.join('');S.lu=now()};
+const setLast=(id,v)=>{if(id[0]==='r')return;const[n,i]=id.split('-'),a=(S.last[n]||'.'.repeat(100)).split('');a[i-1]=v;S.last[n]=a.join('');S.lu=now()};
 
 /* บันทึกความคืบหน้า */
 const clean=o=>o&&typeof o==='object'&&o.v===1?{...empty(),...JSON.parse(JSON.stringify(o))}:null;
+const trim=h=>{const f=new Set();return h.filter((x,i)=>{const n=x.key.startsWith('set-')&&!f.has(x.key);if(n)f.add(x.key);return n||i>=h.length-200})}; // เก็บรอบแรกของทุกชุดไว้เสมอ
 const merge=(a,b)=>{ // รวมข้อมูลสองเครื่อง ของใหม่กว่าชนะ
   if(!b)return a;if(!a)return b;
   const w=Math.max(a.wipe,b.wipe),nw=a.t>=b.t?a:b,o={...empty(),t:nw.t,deg:nw.deg,exam:nw.exam,wipe:w,cw:Math.max(a.cw,b.cw)};
   const ch={};[...b.chat,...a.chat].forEach(x=>{if(x.at>o.cw)ch[x.at]=x});o.chat=Object.values(ch).sort((x,y)=>x.at-y.at).slice(-20);
   const h={};[...a.hist,...b.hist].forEach(x=>{if(x.at>w)h[x.id]=x});
-  o.hist=Object.values(h).sort((x,y)=>x.at-y.at).slice(-200);
+  o.hist=trim(Object.values(h).sort((x,y)=>x.at-y.at));o.rn=Math.max(a.rn,b.rn);
+  const rl={};[...a.rl,...b.rl].forEach(x=>{if(x.at>w)rl[x.at]=x});o.rl=Object.values(rl).sort((x,y)=>x.at-y.at).slice(-10);
   for(const f of['act','done'])for(const s of[a,b])for(const k in s[f]){const x=s[f][k];if(x.u>w&&!(f==='act'&&h[x.id])&&(!o[f][k]||o[f][k].u<x.u))o[f][k]=x}
   const[p,q]=a.lu>=b.lu?[a,b]:[b,a];o.lu=p.lu;
   for(const n of SETS){const x=p.lu>w&&p.last[n],y=q.lu>w&&q.last[n];if(x||y)o.last[n]=Array.from({length:100},(_,i)=>x&&x[i]!=='.'?x[i]:y?y[i]:'.').join('')}
@@ -170,7 +174,7 @@ const score=(a)=>{const r={};a.ids.forEach((id,i)=>{const s=Q[id].s,t=Q[id].t;fo
 const finish=key=>{const a=S.act[key];if(!a)return;const r=score(a);
   a.ids.forEach((id,i)=>{if(a.mode==='exam'&&a.ans[i]!=='-')setLast(id,+a.ans[i]===Q[id].a?'1':'0')});
   const sub={};for(const k in SUB)if(r[k])sub[k]=r[k];
-  a.u=now();S.done[key]=a;delete S.act[key];S.hist.push({id:a.id,key,title:a.title,mode:a.mode,at:now(),used:Math.round(a.used),sub});S.hist=S.hist.slice(-200);
+  a.u=now();S.done[key]=a;delete S.act[key];S.hist.push({id:a.id,key,title:a.title,mode:a.mode,at:now(),used:Math.round(a.used),sub});S.hist=trim(S.hist);
   save();push();revF='wrong';revS='all';go('result-'+key)};
 
 /* เวลา */
@@ -212,15 +216,33 @@ const openSet=n=>{const k='set-'+n,a=S.act[k],d=S.done[k];
   <button class="mode" data-start="${n}" data-mode="exam">สอบจริง<span>จับเวลา 3 ชั่วโมง แก้คำตอบได้ เห็นเฉลยเมื่อส่งข้อสอบ เวลาหยุดเมื่อออกจากหน้า</span></button>
   ${d?`<button class="mode" data-go="result-${k}">ดูผลและเฉลยครั้งล่าสุด<span>รอบใหม่จะสลับลำดับตัวเลือก ให้ไม่จำตำแหน่งคำตอบ</span></button>`:''}`)};
 
+/* ชุดสุ่ม: 35 ข้อสร้างใหม่ + 65 ข้อจากคลัง (ข้อ 36-100 ของทั้ง 10 ชุด) เลือกข้อที่ยังไม่เคยทำก่อน */
+const POOL=SETS.flatMap(n=>ids(n).slice(35)),left=()=>POOL.filter(i=>lastOf(i)==='.').length;
+const openRnd=()=>{const a=S.act.rnd,d=S.done.rnd,n=left();
+  box('สอบแบบสุ่ม',`${a?`<button class="mode pri" data-go="quiz-rnd">ทำต่อข้อ ${a.pos+1}<span style="color:inherit">${esc(a.title)} ตอบแล้ว ${answered(a)} จาก ${a.ids.length} ข้อ</span></button><p class="mute">หรือสุ่มชุดใหม่ ชุดที่ค้างอยู่จะถูกแทนที่</p>`:''}
+  <p>สัดส่วนวิชาเท่าชุดปกติ ข้อคำนวณและเงื่อนไข 35 ข้อเป็นโจทย์ใหม่ทุกครั้ง อีก 65 ข้อเลือกข้อที่คุณยังไม่เคยทำก่อน</p>
+  <button class="mode" data-rnd="exam">สุ่มชุดใหม่ แบบสอบจริง<span>จับเวลา 3 ชั่วโมง เห็นเฉลยเมื่อส่งข้อสอบ</span></button>
+  <button class="mode" data-rnd="practice">สุ่มชุดใหม่ แบบฝึกทำ<span>เห็นเฉลยและวิธีคิดทันทีหลังตอบแต่ละข้อ ไม่จำกัดเวลา</span></button>
+  ${d?'<button class="mode" data-go="result-rnd">ดูผลและเฉลยชุดสุ่มครั้งล่าสุด</button>':''}<p class="mute">${n?`ในคลังยังเหลือข้อที่คุณไม่เคยทำ ${n} จาก ${POOL.length} ข้อ`:'คุณทำข้อในคลังครบแล้ว ระบบจะนำข้อที่เคยผิดและข้อที่ไม่ได้เจอนานมาก่อน'}</p>`)};
+const newRnd=async mode=>{try{await Promise.all([...SETS.map(load),gen()])}catch{return fail(()=>newRnd(mode))}
+  const at={};S.rl.forEach((x,i)=>x.ids.forEach(id=>at[id]=i+1));const N=S.rl.length;
+  const rank=id=>{const l=lastOf(id),r=at[id]||0;return l==='.'?r:l==='0'&&(!r||r<N-1)?100:200+r};
+  const want={},by={};ids(1).slice(35).forEach(id=>{const t=Q[id].t;want[t]=(want[t]||0)+1});
+  for(const id of POOL){const q=Q[id];((by[q.t]??={})[q.ctx||id]??=[]).push(id)}
+  const pickd=Object.entries(want).flatMap(([t,n])=>mix(Object.values(by[t])).map(g=>[g.reduce((s,i)=>s+rank(i),0)/g.length,g]).sort((a,b)=>a[0]-b[0]).flatMap(x=>x[1]).slice(0,n));
+  let made;for(;;)try{made=G.plan();made.forEach(i=>Q[i]??=G.make(i));break}catch(e){if(++newRnd.bad>20)throw e}
+  S.rn++;S.rl=[...S.rl,{at:now(),ids:pickd}].slice(-10);await begin('rnd','ชุดสุ่มที่ '+S.rn,[...made,...pickd],mode,true)};newRnd.bad=0;
+
 /* หน้าต่าง ๆ */
 const V={};
 V.home=()=>{const acts=Object.values(S.act).sort((a,b)=>b.u-a.u),a=acts[0],next=SETS.find(n=>!S.hist.some(h=>h.key==='set-'+n))||1,w=nWrong();
   const show=a||S.done['set-'+next]||null,done=new Set(S.hist.filter(h=>h.key.startsWith('set-')).map(h=>h.key)).size;
   return`<div class="hero"><div class="w"><div class="t"><h1 tabindex="-1">สนามซ้อม ก.พ. 2570</h1><p>แนวข้อสอบภาค ก 10 ชุด ชุดละ 100 ข้อ ไม่ซ้ำกันทั้ง 1,000 ข้อ มีเฉลยพร้อมวิธีคิด ทำซ้ำได้ไม่จำกัด</p>
-  <div class="row">${a?`<button class="pri" data-go="quiz-${a.key}">ทำต่อ ${esc(a.title)} ข้อ ${a.pos+1}</button>`:`<button class="pri" data-set="${next}">เริ่มทำชุดที่ ${next}</button>`}${w?`<button data-act="wrong">ทบทวนข้อที่ผิด ${w} ข้อ</button>`:''}</div>
+  <div class="row">${a?`<button class="pri" data-go="quiz-${a.key}">ทำต่อ ${esc(a.title)} ข้อ ${a.pos+1}</button>`:`<button class="pri" data-set="${next}">เริ่มทำชุดที่ ${next}</button>`}<button data-act="rnd">สอบแบบสุ่ม 100 ข้อ</button>${w?`<button data-act="wrong">ทบทวนข้อที่ผิด ${w} ข้อ</button>`:''}</div>
   <p class="mute">${done?`ทำจบแล้ว ${done} จาก 10 ชุด`:'ชุดที่ 1 เหมาะกับการวัดพื้นฐานก่อนเริ่มอ่าน'}</p></div>
   <div class="sheet" role="img" aria-label="กระดาษคำตอบ ตอบแล้ว ${show?answered(show):0} ข้อ"><div class="row sp"><span>กระดาษคำตอบ ${a?esc(a.title):'ชุดที่ '+next}</span><span class="num">${show?answered(show):0}/${show?show.ids.length:100}</span></div>${sheetSvg(shown(show))}</div></div></div>
-  <section style="padding-bottom:0"><div class="w">${who()}<div class="row"><button data-go="focus">อ่านสรุปหัวข้อที่ต้องเน้น</button><button data-go="guide">ดูแนวทางสอบและแผนอ่าน</button>${hasAsk?'<button data-go="ask">ถามเรื่องที่ไม่เข้าใจ</button>':''}</div></div></section><section><div class="w"><h2>เลือกชุดข้อสอบ</h2><p>ทุกชุดมีคิดวิเคราะห์ 50 ข้อ ภาษาอังกฤษ 25 ข้อ และความรู้การเป็นข้าราชการที่ดี 25 ข้อ</p>
+  <section style="padding-bottom:0"><div class="w">${who()}<div class="row"><button data-go="focus">อ่านสรุปหัวข้อที่ต้องเน้น</button><button data-go="guide">ดูแนวทางสอบและแผนอ่าน</button>${hasAsk?'<button data-go="ask">ถามเรื่องที่ไม่เข้าใจ</button>':''}</div></div></section><section><div class="w"><h2>สอบแบบสุ่ม</h2><p>กดใหม่ได้ชุดใหม่ทุกครั้ง เหมาะกับการซ้อมหลังทำชุดปกติแล้ว เพราะจำคำตอบอย่างเดียวไม่พอ</p><div><button class="help" data-act="rnd">${S.act.rnd?'ทำต่อหรือสุ่มชุดใหม่':'เริ่มสอบแบบสุ่ม 100 ข้อ'}</button></div>
+  <h2 style="margin-top:14px">เลือกชุดข้อสอบ</h2><p>ทุกชุดมีคิดวิเคราะห์ 50 ข้อ ภาษาอังกฤษ 25 ข้อ และความรู้การเป็นข้าราชการที่ดี 25 ข้อ</p>
   <div class="sets">${SETS.map(n=>{const k='set-'+n,A=S.act[k],h=S.hist.filter(x=>x.key===k),b=h.at(-1),l=S.last[n]||'';
     return`<button class="set" data-set="${n}"><span class="row sp"><b>ชุดที่ ${n}</b>${b?`<span class="tag ${passed(b)?'ok':'no'}">${passed(b)?'✓ ผ่านเกณฑ์':'ยังไม่ผ่านเกณฑ์'}</span>`:''}</span><span class="strip" aria-hidden="true">${Array.from({length:100},(_,i)=>`<i class="${l[i]==='1'?'r':l[i]==='0'?'x':A&&A.ans[i]!=='-'?'d':''}"></i>`).join('')}</span><span class="mute">${A?`ค้างอยู่ข้อ ${A.pos+1} ตอบแล้ว ${answered(A)} ข้อ`:b?`ล่าสุด ${total(b)[0]*2} จาก 200 คะแนน ทำแล้ว ${h.length} รอบ`:'ยังไม่ได้ทำ'}</span></button>`}).join('')}</div></div></section>`};
 
@@ -234,12 +256,12 @@ V.quiz=key=>{const a=S.act[key];if(!a)return V.none();const i=a.pos,q=Q[a.ids[i]
   <aside aria-label="ผังข้อสอบ">${palette(a)}</aside></div>`};
 const palette=a=>`<div class="row sp"><b class="num">ตอบแล้ว ${answered(a)}/${a.ids.length}</b><button data-act="submit">ส่งข้อสอบ</button></div><div class="pal">${a.ids.map((id,i)=>{const s=a.ans[i]==='-'?'':a.mode==='exam'?'d':+a.ans[i]===Q[id].a?'r':'x',f=a.flag[i]==='1';return`<button class="${s} ${f?'f':''} ${i===a.pos?'c':''}" data-at="${i}" aria-label="ข้อ ${i+1}${s?' ตอบแล้ว':''}${f?' ปักธง':''}">${i+1}</button>`}).join('')}</div><p class="mute">จุดสีชมพูคือข้อที่ปักธงไว้</p>`;
 
-V.result=key=>{const a=S.done[key];if(!a)return V.none();const r=score(a),full=a.ids.length===100&&key.startsWith('set-'),sub=Object.keys(SUB).filter(k=>r[k]),ok=sub.every(k=>r[k][0]/r[k][1]*100>=pass(k)),sum=sub.reduce((s,k)=>s+r[k][0],0);
+V.result=key=>{const a=S.done[key];if(!a)return V.none();const r=score(a),rnd=key==='rnd',full=a.ids.length===100&&(rnd||key.startsWith('set-')),sub=Object.keys(SUB).filter(k=>r[k]),ok=sub.every(k=>r[k][0]/r[k][1]*100>=pass(k)),sum=sub.reduce((s,k)=>s+r[k][0],0);
   const weak=Object.entries(r).filter(([k])=>k.startsWith('t:')).map(([k,v])=>[k.slice(2),v]).sort((x,y)=>pc(x[1])-pc(y[1]));
   const wrong=a.ids.filter((id,i)=>+a.ans[i]!==Q[id].a);
   return`<div class="hero"><div class="w" style="grid-template-columns:minmax(0,1fr)"><h1 tabindex="-1">${full?(ok?'ผ่านเกณฑ์ทุกวิชา':'ยังไม่ผ่านเกณฑ์ครบทุกวิชา'):`ตอบถูก ${sum} จาก ${a.ids.length} ข้อ`}</h1><p>${esc(a.title)} ${full?`ได้ ${sum*2} จาก 200 คะแนน `:''}ใช้เวลา ${clock(a.used)} ชั่วโมง${full?' เส้นตั้งในแถบคือเกณฑ์ผ่านของแต่ละวิชา':''}</p>
   <div class="three">${sub.map(k=>`<div class="stackv" style="gap:8px"><h3>${SUB[k].n}</h3><div class="big num">${pc(r[k])}%</div><div style="background:var(--bg);border-radius:6px">${bar(pc(r[k]),pass(k))}</div><p class="tag ${r[k][0]/r[k][1]*100>=pass(k)?'ok':'no'}">ถูก ${r[k][0]} จาก ${r[k][1]} ข้อ เกณฑ์ ${pass(k)}% ${r[k][0]/r[k][1]*100>=pass(k)?'✓ ผ่าน':'ขาดอีก '+(Math.ceil(r[k][1]*pass(k)/100)-r[k][0])+' ข้อ'}</p></div>`).join('')}</div>
-  <div class="row"><button class="pri" data-act="again">${key.startsWith('set-')?'ทำชุดนี้ใหม่':'ทำข้อเดิมใหม่'}</button>${wrong.length?`<button data-act="redo">ทำเฉพาะข้อที่ผิด ${wrong.length} ข้อ</button>`:''}${degree()}</div></div></div>
+  <div class="row">${rnd?'<button class="pri" data-act="rnd">สุ่มชุดใหม่</button>':''}<button class="${rnd?'':'pri'}" data-act="again">${key.startsWith('set-')?'ทำชุดนี้ใหม่':'ทำข้อเดิมใหม่'}</button>${wrong.length?`<button data-act="redo">ทำเฉพาะข้อที่ผิด ${wrong.length} ข้อ</button>`:''}${degree()}</div></div></div>
   <section><div class="w"><h2>เรื่องที่ควรทบทวนก่อน</h2><div class="three">${weak.map(([t,v])=>`<div><div class="row sp"><span>${t}</span><b class="num">${v[0]}/${v[1]}</b></div>${bar(pc(v))}</div>`).join('')}</div></div></section>
   <section><div class="w" id="rev">${review(a)}</div></section>`};
 const review=a=>{const list=a.ids.map((id,i)=>i).filter(i=>{const q=Q[a.ids[i]];return(revS==='all'||q.s===revS)&&(revF==='all'||(revF==='flag'?a.flag[i]==='1':+a.ans[i]!==q.a))});
@@ -259,10 +281,15 @@ const drill=async(title,topics,src,n,mode)=>{try{await Promise.all(SETS.map(load
   const list=mix(Object.values(g)).flat().slice(0,n);if(!list.length)return false;begin('drill',title,list,mode,true);return true};
 
 const byTopic=()=>{const all={};for(const n of SETS)[...(S.last[n]||'')].forEach((c,i)=>{const q=Q[`${n}-${i+1}`];if(c==='.'||!q)return;const v=all[q.t]??=[0,0];v[1]++;if(c==='1')v[0]++});return all};
+// คะแนนที่บอกความพร้อม: ชุดปกติรอบแรก และชุดสุ่ม ไม่นับรอบทำซ้ำ
+const ready4=()=>{const pt=x=>total(x)[0]*2,rows=SETS.map(n=>{const x=S.hist.filter(y=>y.key==='set-'+n);return x.length&&[`ชุดที่ ${n}`,x[0],x.length>1?x.at(-1):null,x.length]}).filter(Boolean),R=S.hist.filter(x=>x.key==='rnd'&&!x.title.includes('ทำซ้ำ')).slice(-10);
+  if(!rows.length&&!R.length)return'';const F1=[...rows.map(r=>r[1]),...R],av=Math.round(F1.reduce((s,x)=>s+pt(x),0)/F1.length);
+  const tag=x=>`<span class="tag ${passed(x)?'ok':'no'}">${passed(x)?'✓ ผ่าน':'ยังไม่ผ่าน'}</span>`;
+  return`<h2>คะแนนรอบแรก</h2><p>เฉลี่ย <b class="num">${av} จาก 200</b> นับเฉพาะชุดปกติรอบแรกและชุดสุ่ม ตัวเลขนี้บอกความพร้อมได้ดีกว่ารอบทำซ้ำ ซึ่งอาจสูงเพราะจำคำตอบได้</p><div class="scroll"><table><tr><th>ชุด</th><th>รอบแรก</th><th>เกณฑ์</th><th>ล่าสุด</th></tr>${rows.map(([t,x,l,c])=>`<tr class="num"><td>${t}</td><td><b>${pt(x)}</b></td><td>${tag(x)}</td><td>${l?`${pt(l)} (รอบที่ ${c})`:'–'}</td></tr>`).join('')}${R.map(x=>`<tr class="num"><td>${esc(x.title)}</td><td><b>${pt(x)}</b></td><td>${tag(x)}</td><td>–</td></tr>`).join('')}</table></div>`};
 V.stats=()=>{const all=byTopic();
   const h=[...S.hist].reverse(),seen=Object.values(all).reduce((s,v)=>s+v[1],0);
   return`<section><div class="w"><h1 tabindex="-1">สถิติ</h1>${seen?`<p>ทำไปแล้ว ${seen.toLocaleString()} จาก 1,000 ข้อ ตัวเลขด้านล่างนับจากคำตอบล่าสุดของแต่ละข้อ</p><div class="three">${Object.keys(TOP).map(k=>`<div class="stackv" style="align-content:start"><h2>${SUB[k].n}</h2>${TOP[k].map(t=>{const v=all[t];return`<div><div class="row sp"><span>${t}</span><b class="num">${v?`${pc(v)}% (${v[0]}/${v[1]})`:'ยังไม่ได้ทำ'}</b></div>${bar(v?pc(v):0,pass(k))}</div>`}).join('')}</div>`).join('')}</div><p class="mute">เส้นตั้งคือเกณฑ์ผ่านของวิชานั้น</p>`:'<p>ยังไม่มีข้อมูล เริ่มทำชุดแรกแล้วผลแยกรายเรื่องจะแสดงที่นี่</p><div><button class="pri" data-set="1">เริ่มทำชุดที่ 1</button></div>'}
-  ${h.length?`<h2>ประวัติการทำ</h2><div class="scroll"><table><tr><th>วันที่</th><th>ชุด</th><th>คิดวิเคราะห์</th><th>อังกฤษ</th><th>ข้าราชการ</th><th>รวม</th></tr>${h.slice(0,50).map(x=>`<tr class="num"><td>${day(x.at)}</td><td>${esc(x.title)}</td>${Object.keys(SUB).map(k=>`<td>${x.sub[k]?pc(x.sub[k])+'%':'–'}</td>`).join('')}<td><b>${total(x).join('/')}</b></td></tr>`).join('')}</table></div>`:''}
+  ${ready4()}${h.length?`<h2>ประวัติการทำ</h2><div class="scroll"><table><tr><th>วันที่</th><th>ชุด</th><th>คิดวิเคราะห์</th><th>อังกฤษ</th><th>ข้าราชการ</th><th>รวม</th></tr>${h.slice(0,50).map(x=>`<tr class="num"><td>${day(x.at)}</td><td>${esc(x.title)}</td>${Object.keys(SUB).map(k=>`<td>${x.sub[k]?pc(x.sub[k])+'%':'–'}</td>`).join('')}<td><b>${total(x).join('/')}</b></td></tr>`).join('')}</table></div>`:''}
   ${seen||h.length?`<div class="row">${degree()}<button data-act="wipe">ล้างสถิติทั้งหมด</button></div>`:''}${U?who()+'<div><button data-act="del">ลบบัญชีและข้อมูลของฉัน</button></div>':''}</div></section>`};
 
 /* สรุปหัวข้อที่ต้องเน้น */
@@ -279,7 +306,8 @@ V.focus=()=>{const all=byTopic(),low=t=>all[t.t]&&all[t.t][1]>=5&&pc(all[t.t])<p
 
 /* ช่องถาม */
 let sample=null,sState='wait',web=false,useWeb=false,cx=null,draft='',run=null,askErr='';
-const ctxOf=()=>cx?.q&&Q[cx.q]?{label:`ข้อสอบชุดที่ ${cx.q.split('-')[0]} ข้อ ${cx.q.split('-')[1]} (${Q[cx.q].t})`,body:(q=>`ข้อสอบที่ผู้เรียนถาม\nเรื่อง: ${q.t}\n${q.ctx?'ข้อมูลประกอบ:\n'+q.ctx+'\n':''}${q.tb?'ตาราง: '+JSON.stringify(q.tb)+'\n':''}โจทย์: ${q.q}\n${q.o.map((o,i)=>`- ${o}${i===q.a?' (เฉลยในแอป)':''}`).join('\n')}\nคำอธิบายในแอป: ${q.e}`)(Q[cx.q])}
+const nameOf=id=>{if(id[0]!=='r'){const[n,i]=id.split('-');return`ข้อสอบชุดที่ ${n} ข้อ ${i}`}const a=[S.act.rnd,S.done.rnd,S.act.drill,S.done.drill].find(x=>x?.ids.includes(id));return a?`${a.title} ข้อ ${a.ids.indexOf(id)+1}`:'โจทย์สุ่ม'};
+const ctxOf=()=>cx?.q&&Q[cx.q]?{label:`${nameOf(cx.q)} (${Q[cx.q].t})`,body:(q=>`ข้อสอบที่ผู้เรียนถาม\nเรื่อง: ${q.t}\n${q.ctx?'ข้อมูลประกอบ:\n'+q.ctx+'\n':''}${q.tb?'ตาราง: '+JSON.stringify(q.tb)+'\n':''}โจทย์: ${q.q}\n${q.o.map((o,i)=>`- ${o}${i===q.a?' (เฉลยในแอป)':''}`).join('\n')}\nคำอธิบายในแอป: ${q.e}`)(Q[cx.q])}
   :cx?.t&&F?.find(t=>t.id===cx.t)?(t=>({label:'เรื่อง'+t.t,body:`ผู้เรียนกำลังอ่านสรุปเรื่อง ${t.t}\nต้องจำ: ${t.must.join(' / ')}\nวิธีทำ: ${t.how.join(' / ')}`}))(F.find(t=>t.id===cx.t)):null;
 const RULES='คุณเป็นติวเตอร์สอบ ก.พ. ภาค ก ตอบเป็นภาษาไทยที่เข้าใจง่าย กระชับ ตรงคำถาม เริ่มจากคำตอบหรือจุดที่ผู้เรียนน่าจะติด แล้วอธิบายทีละขั้น ถ้าเหมาะให้ยกตัวอย่างใหม่สั้น ๆ หนึ่งตัวอย่าง คิดทวนเฉลยในแอปด้วยตัวเอง ถ้าเห็นว่าเฉลยหรือคำอธิบายผิดให้บอกตรง ๆ เรื่องกฎหมาย ถ้าไม่แน่ใจเลขมาตรา จำนวนวัน หรือการแก้ไขล่าสุด ให้บอกว่าไม่แน่ใจและให้ตรวจตัวบท ห้ามแต่งข้อมูล ห้ามอ้างว่ารู้ข้อสอบจริง ตอบเป็นข้อความธรรมดา ขึ้นบรรทัดใหม่ได้ ไม่ใช้ markdown ไม่ใช้ตาราง';
 const plain=s=>s.replace(/\*\*|^#+ /gm,'');
@@ -361,6 +389,7 @@ document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if
   const b=e.target.closest('button');if(!b)return;const d=b.dataset,a=cur(),rk=location.hash.slice(8),done=S.done[rk];
   if(d.go)return go(d.go);if(gate&&!U)return go('home');if(d.set)return openSet(+d.set);
   if(d.start){const n=+d.start,k='set-'+n;return begin(k,'ชุดที่ '+n,ids(n),d.mode,S.hist.some(h=>h.key===k))}
+  if(d.rnd){b.disabled=true;return void newRnd(d.rnd)}
   if(d.ask||d.askt){cx=d.ask?{q:d.ask}:{t:d.askt};askErr='';draft='';
     if(a?.mode==='practice'&&!a.pz){tick();a.pz=1;a.u=now();save();return void render(false).then(openAsk)}
     return openAsk()}
@@ -378,8 +407,9 @@ document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if
     case'pause':if(a?.mode!=='practice')break;tick();a.pz=a.pz?0:1;a.u=now();save();render(false).then(()=>$('[data-act=pause]')?.focus({preventScroll:true}));break;
     case'palette':box('ผังข้อ',palette(a));break;case'submit':ask(a);break;case'finish':tick();if(cur())finish(a.key);break;
     case'blank':move(a,a.ans.indexOf('-'));break;
-    case'again':if(rk.startsWith('set-'))openSet(+rk.slice(4));else begin(rk,done.title,done.ids,done.mode,true);break;
+    case'again':if(rk.startsWith('set-'))openSet(+rk.slice(4));else begin(rk,rk==='rnd'?done.title.replace(' (ทำซ้ำ)','')+' (ทำซ้ำ)':done.title,done.ids,done.mode,true);break;
     case'redo':begin('drill','ข้อที่ผิด',done.ids.filter((id,i)=>+done.ans[i]!==Q[id].a),'practice',true);break;
+    case'rnd':openRnd();break;
     case'wrong':drill('ทบทวนข้อที่ผิด',[],'0',25,'practice');break;
     case'take':{const o=read(KEY);if(o){S=merge(S,o);save()}try{localStorage.removeItem(KEY)}catch{}dlg.close();render();break}
     case'notmine':try{localStorage.setItem(mine()+':old','1')}catch{}dlg.close();break;

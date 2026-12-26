@@ -18,7 +18,7 @@ const c=await rq('PUT','me',{rev:0,S:{v:1}},A.token);T('stale write returns curr
 T('no email or name stored',!JSON.stringify([...objs].map(([k,o])=>[k,...o.M])).match(/x\.test|"A"/));
 await rq('POST','logout',{},A.token);T('logout ends session',(await rq('GET','me',null,A.token))[0]===401);objs.clear();
 // หน้าเว็บ
-const S1=http.createServer((q,r)=>{try{const u=q.url.split('?')[0],f='docs'+(u==='/'?'/index.html':u);r.setHeader('content-type',f.endsWith('html')?'text/html':'application/json');r.end(fs.readFileSync(f))}catch{r.statusCode=404;r.end()}}).listen(8140);
+const S1=http.createServer((q,r)=>{try{const u=q.url.split('?')[0],f='docs'+(u==='/'?'/index.html':u);r.setHeader('content-type',f.endsWith('html')?'text/html':f.endsWith('js')?'text/javascript':'application/json');r.end(fs.readFileSync(f))}catch{r.statusCode=404;r.end()}}).listen(8140);
 const S2=http.createServer(async(q,r)=>{const c=[];for await(const x of q)c.push(x);const a=await w.fetch(new Request('http://localhost:8141'+q.url,{method:q.method,headers:q.headers,body:/GET|OPTIONS/.test(q.method)?undefined:Buffer.concat(c)}),env);r.writeHead(a.status,Object.fromEntries(a.headers));r.end(Buffer.from(await a.arrayBuffer()))}).listen(8141);
 const br=await chromium.launch(),errs=[],tok={a:await jwt('a','สมชาย <b>ใจดี'),b:await jwt('b','สมหญิง')};
 const page=async(o={})=>{const x=await br.newContext({viewport:{width:360,height:780},...o});await x.addInitScript(aud=>{window.OCSC_AI='http://localhost:8141/';window.OCSC_GID=aud},AUD);

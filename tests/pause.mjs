@@ -1,5 +1,5 @@
 import {createRequire} from 'module';const {chromium}=createRequire(import.meta.url)('playwright');import http from 'http';import fs from 'fs';
-const srv=http.createServer((q,r)=>{try{const f='docs'+(q.url==='/'?'/index.html':q.url);r.setHeader('content-type',f.endsWith('html')?'text/html':'application/json');r.end(fs.readFileSync(f))}catch{r.statusCode=404;r.end()}}).listen(8126);
+const srv=http.createServer((q,r)=>{try{const f='docs'+(q.url==='/'?'/index.html':q.url);r.setHeader('content-type',f.endsWith('html')?'text/html':f.endsWith('js')?'text/javascript':'application/json');r.end(fs.readFileSync(f))}catch{r.statusCode=404;r.end()}}).listen(8126);
 const b=await chromium.launch(),errs=[],T=(n,c)=>console.log(c?'ok  ':'FAIL',n),p=await b.newPage({viewport:{width:360,height:780}});p.setDefaultTimeout(6000);p.on('pageerror',e=>errs.push(e.message));
 const t=()=>p.textContent('#time'),w=ms=>p.waitForTimeout(ms);
 await p.goto('http://localhost:8126/');await p.click('.set[data-set="1"]');await p.click('[data-mode=practice]');await p.waitForSelector('.top');await w(2200);T('runs',await t()!=='0:00:00');

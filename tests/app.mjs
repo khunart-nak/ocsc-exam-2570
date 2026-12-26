@@ -1,6 +1,6 @@
 import {createRequire} from 'module';const {chromium}=createRequire(import.meta.url)('playwright');const B=`http://localhost:${process.argv[3]}/`;import http from 'http';import fs from 'fs';
 const D=(process.env.TMPDIR||'/tmp')+'/ocsc-shots/';fs.mkdirSync(D,{recursive:true});
-const srv=http.createServer((q,r)=>{try{const f='docs'+(q.url==='/'?'/index.html':q.url);r.setHeader('content-type',f.endsWith('html')?'text/html':'application/json');r.end(fs.readFileSync(f))}catch{r.statusCode=404;r.end()}}).listen(+process.argv[3]);
+const srv=http.createServer((q,r)=>{try{const f='docs'+(q.url==='/'?'/index.html':q.url);r.setHeader('content-type',f.endsWith('html')?'text/html':f.endsWith('js')?'text/javascript':'application/json');r.end(fs.readFileSync(f))}catch{r.statusCode=404;r.end()}}).listen(+process.argv[3]);
 const b=await chromium.launch(),errs=[];const S=[];for(let i=1;i<=10;i++)S.push(JSON.parse(fs.readFileSync(`docs/set${i}.json`)));
 const T=(n,c)=>console.log(c?'ok  ':'FAIL',n);
 const ctx=await b.newContext({viewport:{width:390,height:844}}),p=await ctx.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()=='error'&&errs.push(m.text()));
